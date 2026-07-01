@@ -1,0 +1,42 @@
+@startuml
+title 在线选课系统类图（标准校验版）
+skinparam defaultFontName "PingFang SC"
+
+class Student {
+  - studentId: String
+  - name: String
+  + selectCourse(course: Course)
+  + dropCourse(course: Course)
+}
+
+class Course {
+  - courseId: String
+  - courseName: String
+  - credit: int
+  + open()
+  + close()
+}
+
+class Teacher {
+  - teacherId: String
+  - name: String
+  + teach(course: Course)
+}
+
+class Enrollment {
+  - enrollTime: Date
+  - status: String
+  - score: double
+  + confirm()
+  + cancel()
+}
+
+class NotificationService {
+  + sendNotice(message: String)
+}
+
+Student "1" -- "0..*" Enrollment : 选课记录
+Course "1" -- "0..*" Enrollment : 课程报名
+Teacher "1" -- "0..*" Course : 授课
+Enrollment ..> NotificationService : 发送通知
+@enduml

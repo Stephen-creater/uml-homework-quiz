@@ -1,0 +1,32 @@
+@startuml
+title 图书馆座位预约系统用例图（标准校验版）
+skinparam defaultFontName "PingFang SC"
+left to right direction
+
+actor "读者" as Reader
+actor "学生" as Student
+actor "教师" as Teacher
+actor "管理员" as Admin
+
+Student --|> Reader
+Teacher --|> Reader
+
+rectangle "图书馆座位预约系统" {
+  usecase "查询座位" as UC_Query
+  usecase "预约座位" as UC_Reserve
+  usecase "取消预约" as UC_Cancel
+  usecase "签到入座" as UC_Checkin
+  usecase "身份认证" as UC_Auth
+  usecase "管理座位" as UC_ManageSeat
+  usecase "管理预约记录" as UC_ManageRecord
+}
+
+Reader --> UC_Query
+Reader --> UC_Reserve
+Reader --> UC_Cancel
+Reader --> UC_Checkin
+UC_Reserve ..> UC_Auth : <<include>>
+UC_Cancel ..> UC_Auth : <<include>>
+Admin --> UC_ManageSeat
+Admin --> UC_ManageRecord
+@enduml

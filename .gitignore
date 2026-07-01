@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+
+# Local scratch artifacts
+.epa_work/chapters/
+.uml_video_work/
+.uml_video_work_audio.wav
+
+# Runtime caches
+node_modules/
+.env
+.env.*
+*.log
+

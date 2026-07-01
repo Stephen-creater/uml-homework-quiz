@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UML90+原题刷题</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+code { background: #f0ede0; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+pre { background: #f0ede0; padding: 10px; border-radius: var(--radius); overflow-x: auto; }
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* === Interactive Test Styles === */
+
+/* ── Score box ── */
+#score-box {
+  display: none; background: var(--paper-dark); color: var(--ink);
+  padding: 16px 20px; border-radius: var(--radius); margin: 14px 0;
+  text-align: center; border: 1px solid var(--card-border);
+}
+#score-box .score-num { font-size: 2.2em; font-weight: 700; }
+#score-box .score-label { font-size: 0.85em; color: var(--ink-light); }
+
+/* ── Question card ── */
+.q-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 12px 14px; margin: 10px 0;
+  transition: all 0.15s;
+}
+.q-card.correct { border-left: 3px solid var(--correct); background: #f7fdf4; }
+.q-card.wrong   { border-left: 3px solid var(--wrong); background: #fef9f9; }
+
+.q-num  { font-weight: 700; font-size: 0.98em; margin-bottom: 4px; }
+.q-text { margin-bottom: 8px; font-size: 0.98em; }
+
+/* ── Options (compact) ── */
+.option {
+  display: block; padding: 4px 10px; margin: 3px 0;
+  border: 1px solid var(--card-border); border-radius: 4px;
+  cursor: pointer; transition: all 0.12s; font-size: 0.93em;
+  background: #fefcf5;
+}
+.option:hover            { background: #f0ede0; }
+.option input            { margin-right: 6px; }
+.option.selected         { border-color: var(--accent); background: #eff6ff; }
+.option.correct-answer   { border-color: var(--correct); background: var(--correct-bg); }
+.option.wrong-answer     { border-color: var(--wrong); background: var(--wrong-bg); }
+
+/* ── Textareas (compact) ── */
+.q-textarea {
+  width: 100%; min-height: 56px; border: 1px solid var(--card-border);
+  border-radius: 4px; padding: 6px 10px; font-family: inherit;
+  font-size: 0.93em; background: #fefcf5; resize: vertical;
+}
+.q-textarea:focus { outline: none; border-color: var(--accent); }
+.q-code {
+  font-family: "Consolas", "Monaco", "Courier New", monospace;
+  font-size: 0.88em; line-height: 1.5; background: #1e1e2e; color: #e0e0e0;
+  tab-size: 4; white-space: pre;
+}
+.q-code:focus { border-color: var(--accent); }
+
+/* ── Partial-credit badge ── */
+.badge-partial { background: #fef3c7; color: #92400e; }
+.q-card.partial { border-color: #f59e0b; }
+
+/* ── Result after grading ── */
+.result {
+  display: none; margin-top: 8px; padding: 8px 12px;
+  background: #fefcf5; border: 1px solid var(--card-border);
+  border-radius: 4px; font-size: 0.9em; line-height: 1.6;
+}
+.result .badge {
+  display: inline-block; padding: 1px 9px; border-radius: 3px;
+  font-weight: 700; font-size: 0.82em; margin-right: 6px;
+}
+.badge-ok  { background: var(--correct-bg); color: #166534; }
+.badge-no  { background: var(--wrong-bg); color: #991b1b; }
+.badge-ref { background: #dbeafe; color: #1e40af; }
+
+.result .explanation { margin-top: 4px; color: var(--ink); }
+.result .pitfall { color: #b45309; margin-top: 3px; font-size: 0.9em; }
+
+/* ── Grading button ── */
+.grading-bar { text-align: center; margin: 20px 0; }
+.grading-bar button {
+  font-size: 1em; padding: 8px 32px; background: var(--accent);
+  color: #fff; border: none; border-radius: var(--radius);
+  cursor: pointer; font-weight: 600; letter-spacing: 0.3px;
+}
+.grading-bar button:hover     { background: var(--accent-hover); }
+.grading-bar button:disabled  { background: #bbb; cursor: not-allowed; }
+
+</style>
+</head>
+<body>
+
+<header id="exampass-header">
+  <div class="header-left"><span class="header-brand">ExamPass Assistant</span></div>
+  <div class="header-right"><span class="header-url">github.com/WUBING2023/ExamPass-Assistant</span></div>
+</header>
+<hr class="header-divider">
+
+<h1>UML90+原题刷题</h1>
+<h2 style="text-align:center">章节测试</h2>
+<p style="text-align:center;color:var(--ink-light);font-size:0.95em">满分 100 分 | 先闭卷做，再看解析复盘</p>
+
+<div id="score-box"><div class="score-num" id="score-num">0</div><div class="score-label">总分</div></div>
+<div id="questions-container"></div>
+<div class="grading-bar no-print"><button onclick="gradeAll()" id="grade-btn">提交批改</button></div>
+
+<script>
+var Q = [{"type": "choice", "points": 3, "question": "在软件模型中，用于描述软件“向用户所能够提供的外在特性（如目标、功能）”的模型是（ ）。", "options": ["业务模型", "需求模型", "逻辑模型", "设计模型"], "answer": 1, "explanation": "需求模型面向用户和功能，回答系统对外提供什么。逻辑模型和设计模型更偏内部结构。", "pitfall": "看到“用户能看到的功能/目标/外在特性”，优先想到需求模型。"}, {"type": "choice", "points": 3, "question": "在面向对象方法中，把对象的属性和操作结合成一个独立的系统单位，并隐藏其内部细节的过程称为（ ）。", "options": ["抽象", "封装", "继承", "多态"], "answer": 1, "explanation": "封装把属性和操作组合在对象/类中，并隐藏内部实现细节。", "pitfall": "抽象是提取共同本质，不等于隐藏内部实现。"}, {"type": "choice", "points": 3, "question": "关于UML的描述，以下哪项是正确的？", "options": ["UML是一种面向对象的高级编程语言，可以直接编译执行", "UML是一种图形化的建模语言，与具体编程语言无关", "UML只能用于描述软件系统的静态结构，无法描述动态行为", "UML是由微软公司开发并维护的私有标准"], "answer": 1, "explanation": "UML是统一建模语言，是图形化、标准化的建模语言，不依赖具体编程语言，也不能直接编译。", "pitfall": "UML不是编程语言，也不只描述静态结构。"}, {"type": "choice", "points": 3, "question": "【支付模块】在处理订单时需要临时调用【短信通知接口】，这两者之间的关系最适合用哪种UML关系表示？", "options": ["关联关系（Association）", "泛化关系（Generalization）", "依赖关系（Dependency）", "实现关系（Realization）"], "answer": 2, "explanation": "临时调用、方法中用到、短期使用，属于依赖关系。", "pitfall": "长期持有才更像关联；接口实现才是实现关系。"}, {"type": "choice", "points": 3, "question": "在UML类图中，属性前的符号 # 表示该属性的可见性为？", "options": ["public，任何类均可访问", "private，只有本类可以访问", "protected，本类及其子类可以访问", "package，同一包内的类可以访问"], "answer": 2, "explanation": "`#` 表示 protected，本类和子类可以访问。", "pitfall": "四个符号固定背：+ public，- private，# protected，~ package。"}, {"type": "choice", "points": 3, "question": "某开发团队需要向运维工程师展示系统部署在哪些服务器上、各服务器之间如何连接。他们最应该提供哪种UML图？", "options": ["构件图（Component Diagram）", "部署图（Deployment Diagram）", "活动图（Activity Diagram）", "顺序图（Sequence Diagram）"], "answer": 1, "explanation": "服务器、节点、物理连接、运维部署，对应部署图。", "pitfall": "构件图管软件模块，不管服务器物理拓扑。"}, {"type": "choice", "points": 3, "question": "关于UML中顺序图和协作图的关系，以下描述最准确的是？", "options": ["顺序图描述静态结构，协作图描述动态行为，两者互补", "两者都属于交互图，描述信息完全等价，可以互相转化", "顺序图强调对象间的组织结构，协作图强调消息的时间顺序", "顺序图用于需求阶段，协作图用于设计阶段，适用阶段不同"], "answer": 1, "explanation": "顺序图和通信图/协作图都属于交互图，语义基本等价，可以互相转换。顺序图强调时间，通信图强调对象结构。", "pitfall": "选项C把两者侧重点反了。"}, {"type": "choice", "points": 3, "question": "以下哪个场景应该使用包含关系（Include）而非扩展关系（Extend）？", "options": ["用户下订单时，如果有优惠券可以使用", "用户登录系统时，必须验证用户名和密码", "用户浏览商品时，可以添加到收藏夹", "用户支付订单时，可以选择货到付款"], "answer": 1, "explanation": "include表示每次必须执行的子功能。登录必须验证用户名和密码，因此是include。", "pitfall": "可选、可以、如果有，通常更接近extend。"}, {"type": "choice", "points": 3, "question": "在用例图中，关于系统边界的说法，错误的是（ ）。", "options": ["系统边界用矩形框表示", "参与者应该在系统边界外", "用例应该在系统边界内", "系统边界是必须绘制的元素"], "answer": 3, "explanation": "系统边界通常建议画，考试作图也建议画；但理论上它不是绝对必须元素。A/B/C是标准画法。", "pitfall": "这题按理论口径选D；如果画图题，仍要把边界画出来。"}, {"type": "choice", "points": 3, "question": "用例描述的8要素中，不包括（ ）。", "options": ["用例名称", "参与者", "系统架构", "后置条件"], "answer": 2, "explanation": "用例描述写需求和事件流，不写系统架构。", "pitfall": "用例图/用例描述回答用户视角的功能，不回答内部架构。"}, {"type": "choice", "points": 3, "question": "在在线选课系统中，学生（Student）与课程（Course）是多对多关系。在UML类图中，正确的处理方式是（ ）。", "options": ["直接用一条关联线连接Student和Course，标注 * : *", "引入EnrollmentRecord（选课记录）类，将多对多拆分为两个一对多", "用组合关系连接Student和Course", "用依赖关系连接Student和Course"], "answer": 1, "explanation": "多对多关系本身有成绩、选课时间等属性时，应引入关联类/中间类。", "pitfall": "看到“多对多 + 附加信息”，优先想中间类。"}, {"type": "choice", "points": 3, "question": "在顺序图中，消息表达式 [x>0] 2.1: result := calculate(price) 的含义是（ ）。", "options": ["第2步的第1个子步骤，无条件调用 calculate", "当 x>0 时，执行第2.1步，调用 calculate 操作，参数为 price，返回值赋给 result", "循环执行 2.1 步，共计算 x 次", "第2步和第1步同时执行 calculate 操作"], "answer": 1, "explanation": "`[x>0]`是守卫条件，`2.1`是序号，`result :=`表示接收返回值，`price`是参数。", "pitfall": "方括号在这里不是循环次数，而是条件。"}, {"type": "choice", "points": 3, "question": "在顺序图中，下列哪个组合片段等价于编程中的 if...else 语句？", "options": ["loop", "opt", "alt", "par"], "answer": 2, "explanation": "`alt`表示多分支选择，对应if...else。", "pitfall": "`opt`只有if没有else，`loop`是循环，`par`是并行。"}, {"type": "choice", "points": 3, "question": "某系统的用例描述中包含事件流：如果用户余额充足，系统扣款并发货；如果余额不足，系统提示用户充值。在顺序图中表达这一逻辑，应该使用的组合片段是（ ），该逻辑在通信图中（ ）。", "options": ["alt；可以直接表示", "opt；可以直接表示", "alt；无法直接表示", "loop；无法直接表示"], "answer": 2, "explanation": "if...else用alt；通信图不支持alt/loop/opt等组合片段，复杂分支无法直接表达。", "pitfall": "顺序图适合复杂时序和分支，通信图适合对象协作结构。"}, {"type": "choice", "points": 3, "question": "智能选课系统中，学生提交选课申请后，系统需要同时检查课程容量、先修课、时间冲突，三项全部通过后才能确认成功。活动图中应使用（ ）。", "options": ["三个分支（菱形）+ 三个合并（菱形）", "一个分叉（粗横线）+ 一个汇合（粗横线）", "三个分支（菱形）+ 一个汇合（粗横线）", "一个分叉（粗横线）+ 三个合并（菱形）"], "answer": 1, "explanation": "同时做多项检查是并发，全部完成后继续是同步，因此用分叉+汇合。", "pitfall": "条件二选一用菱形；并发全都做用粗线。"}, {"type": "choice", "points": 3, "question": "商品退货流程涉及顾客、客服、仓库、财务。使用活动图建模时，最合理的是（ ）。", "options": ["不使用泳道，将所有活动顺序排列", "使用4个泳道，每个活动放入对应泳道", "使用2个泳道，将客服、仓库、财务合并为平台", "使用泳道，并将审核申请同时放入客服和仓库两个泳道"], "answer": 1, "explanation": "泳道表示职责归属。题干明确四个角色，使用四个泳道最清晰。", "pitfall": "一个活动只能属于一个泳道。"}, {"type": "choice", "points": 3, "question": "用户账号对象的以下属性中，最适合用状态图建模的是（ ）。", "options": ["用户昵称 nickname，任意字符串", "账号余额 balance，任意数值", "账号状态 status，正常/冻结/封禁/注销", "注册日期 registerDate，日期值"], "answer": 2, "explanation": "状态图适合有限枚举状态、有明确转移规则、业务重要的属性。", "pitfall": "任意字符串、任意数值、普通日期通常不适合画状态图。"}, {"type": "choice", "points": 3, "question": "在UML中，构件图主要用于描述（ ）。", "options": ["系统的功能需求", "对象之间的交互过程", "软件模块的组织与依赖关系", "系统的硬件拓扑结构"], "answer": 2, "explanation": "构件图描述软件构件、接口和依赖关系。", "pitfall": "硬件拓扑是部署图，功能需求是用例图。"}, {"type": "choice", "points": 2, "question": "在部署图中，两个节点之间的连线表示（ ）。", "options": ["继承关系", "依赖关系", "通信路径（物理连接）", "关联关系"], "answer": 2, "explanation": "部署图节点之间连线表示通信路径或物理连接。", "pitfall": "部署图是硬件/运行环境视角，不是类之间的继承或关联。"}, {"type": "choice", "points": 2, "question": "自动售货机中，投币后从“选择商品”变为“支付中”，只有当投币金额不低于商品价格时才能转移。“投币金额>=商品价格”属于（ ）。", "options": ["触发事件", "守卫条件", "动作", "入口动作"], "answer": 1, "explanation": "这是转移发生的附加布尔条件，属于守卫条件。", "pitfall": "事件回答发生了什么，守卫条件回答满足什么条件。"}, {"type": "tf", "points": 3, "question": "UML中，约束和标记值都使用大括号 { } 表示，两者的本质区别在于：约束是条件判断，标记值是信息描述。", "options": [], "answer": true, "explanation": "约束限制模型元素必须满足的条件；标记值补充模型元素的属性信息。", "pitfall": ""}, {"type": "tf", "points": 3, "question": "状态图既可以用于逻辑视图，也可以用于进程视图，是唯一归属两个视图的UML图。", "options": [], "answer": false, "explanation": "状态图可出现在逻辑视图和进程视图中，但顺序图也可同时出现在这两个视图中，所以“唯一”错误。", "pitfall": "判断题看到“唯一、必须、只能”要警惕。"}, {"type": "tf", "points": 3, "question": "顺序图的纵轴代表时间的流逝，从上到下表示消息发生的先后顺序。", "options": [], "answer": true, "explanation": "顺序图强调时间顺序，纵向从上到下表示消息先后。", "pitfall": ""}, {"type": "tf", "points": 3, "question": "接口只定义方法的名称和参数，不提供具体实现。一个类可以实现多个接口。", "options": [], "answer": true, "explanation": "接口定义服务契约，不提供具体实现；类可以实现多个接口。", "pitfall": ""}, {"type": "tf", "points": 3, "question": "扩展关系中，基础用例知道扩展用例的存在。", "options": [], "answer": false, "explanation": "extend中基础用例不知道扩展用例的存在；扩展用例在条件满足时扩展基础用例。", "pitfall": "include是基础用例依赖被包含用例；extend是基础用例可独立完成。"}, {"type": "tf", "points": 3, "question": "在顺序图中，如果某个对象是在交互过程中被创建的，该对象应该画在图的顶部，与其他预先存在的对象并排。", "options": [], "answer": false, "explanation": "动态创建的对象应画在创建消息对应的垂直位置，而不是顶部。", "pitfall": ""}, {"type": "tf", "points": 3, "question": "活动图中的分支要求所有守卫条件必须互斥且完备。", "options": [], "answer": true, "explanation": "分支条件互斥避免一件事同时走多条路，完备避免没有路可走。", "pitfall": ""}, {"type": "tf", "points": 3, "question": "在活动图中，合并节点处需要等待所有入边路径都到达后才能继续执行。", "options": [], "answer": false, "explanation": "合并Merge不等待，因为分支一次只走一条；汇合Join才等待所有并发路径完成。", "pitfall": "合并=OR，汇合=AND。"}, {"type": "tf", "points": 3, "question": "entry/动作和do/活动的区别在于：entry动作是进入状态时执行一次的瞬间操作，而do活动是在状态期间持续执行的、可被中断的操作。", "options": [], "answer": true, "explanation": "entry进入状态执行一次；do在状态期间持续执行；exit离开状态执行。", "pitfall": ""}, {"type": "tf", "points": 3, "question": "活动图适合描述“用户下单到收货的完整流程”，状态图适合描述“一个订单从创建到完成的状态变化”。", "options": [], "answer": true, "explanation": "活动图看流程，状态图看对象生命周期。", "pitfall": ""}, {"type": "tf", "points": 3, "question": "更换一个构件时，只要保持接口不变，就不会影响依赖该接口的其他构件。", "options": [], "answer": true, "explanation": "构件通过接口协作。接口契约不变，替换构件通常不影响依赖者。", "pitfall": ""}, {"type": "tf", "points": 3, "question": "在软件开发流程中，构件图和部署图通常在需求分析阶段绘制。", "options": [], "answer": false, "explanation": "构件图偏实现视图，部署图偏部署视图，不是需求分析阶段的主要图。", "pitfall": ""}, {"type": "comprehensive", "points": 6, "question": "识图题：给定图中有用户、共享单车APP、后台服务器、智能车锁四条生命线，消息按1到7从上到下发送。请说明该图类型、用途和交互过程。", "options": [], "answer": -1, "explanation": "<strong>参考答案</strong>：这是顺序图。顺序图用于按时间顺序描述对象之间的消息交互。过程：用户扫描二维码；APP发送解锁请求给后台服务器；服务器自调用验证用户资格；服务器向智能车锁发送解锁指令；车锁返回解锁成功确认；服务器向APP返回解锁结果；APP向用户显示解锁成功。", "pitfall": "识图题固定三步：图类型、用途、按编号复述消息。"}, {"type": "comprehensive", "points": 12, "question": "画图题：校园跑腿APP中，用户提交跑腿需求，APP发订单到服务器，服务器验证用户、创建订单、推送给跑腿员APP，跑腿员确认接单，服务器更新状态并返回接单结果，APP显示已有跑腿员接单。请画顺序图。", "options": [], "answer": -1, "explanation": "<strong>参考答案</strong>：对象为用户、APP客户端、后台服务器、跑腿员APP。消息顺序：用户->APP提交需求；APP->服务器发送订单信息；服务器->服务器身份验证；服务器->服务器创建订单；服务器->跑腿员APP推送订单；跑腿员APP->服务器接单确认；服务器->服务器更新订单状态；服务器->APP返回接单结果；APP->用户显示已有跑腿员接单。", "pitfall": "后台内部处理画自调用；返回结果可用虚线；对象顺序不要漏。"}];
+var LABELS = {"page_title": "章节测试", "section": {"choice": "一、选择题", "multi": "二、多选题", "tf": "三、判断题", "fill": "四、填空题", "short": "五、简答题", "calc": "六、计算题", "code": "七、代码题", "essay": "八、问答题", "comprehensive": "九、综合题"}, "section_order": ["choice", "multi", "tf", "fill", "short", "calc", "code", "essay", "comprehensive"], "points_suffix": "分", "true_label": "正确", "false_label": "错误", "placeholder": "在此作答...", "code_placeholder": "在此编写代码...", "pitfall_prefix": "易错提醒：", "correct_label": "正确", "wrong_label": "错误", "partial_label": "部分正确", "answer_prefix": "正确答案：", "reference_label": "参考答案", "graded_label": "已批改", "grade_button": "提交批改", "score_label": "总分", "duration_prefix": "满分 100 分 | 建议 ", "duration_suffix": " 分钟 | 选择答案后点击提交批改"};
+
+// ─── Answer normalization (robust to how the JSON was authored) ──────
+// tf / choice answers may arrive as int index, boolean, letter ("A"),
+// or label string ("正确"/"错误"/"对"/"错"). All are coerced to an
+// option index so grading never silently fails on a type mismatch.
+
+function tfAnswerIndex(ans) {
+  // option 0 = true_label (正确), option 1 = false_label (错误)
+  if (typeof ans === 'boolean') return ans ? 0 : 1;
+  if (typeof ans === 'number') return ans === 0 ? 0 : 1;
+  var s = ('' + ans).trim().toLowerCase();
+  var truthy = ['0', 't', 'true', '正确', '对', '是', 'yes', 'y', '√', '✓'];
+  var falsy  = ['1', 'f', 'false', '错误', '错', '否', 'no', 'n', '×', 'x'];
+  if (truthy.indexOf(s) !== -1) return 0;
+  if (falsy.indexOf(s) !== -1) return 1;
+  return ans ? 0 : 1;
+}
+
+function choiceAnswerIndex(ans, options) {
+  if (typeof ans === 'number') return ans;
+  var s = ('' + ans).trim();
+  if (/^[A-Za-z]$/.test(s)) return s.toUpperCase().charCodeAt(0) - 65;
+  if (/^\d+$/.test(s)) return parseInt(s, 10);
+  if (options) {
+    for (var i = 0; i < options.length; i++) {
+      if (('' + options[i]).trim() === s) return i;
+    }
+  }
+  return parseInt(s, 10);
+}
+
+function multiAnswerSet(ans, options) {
+  var arr = Array.isArray(ans) ? ans : [ans];
+  var set = {};
+  for (var i = 0; i < arr.length; i++) {
+    set[choiceAnswerIndex(arr[i], options)] = true;
+  }
+  return set;
+}
+
+// Normalize free text for fill-in-the-blank comparison: trim, lowercase,
+// drop surrounding whitespace and common punctuation, unify full/half width.
+function normText(s) {
+  s = ('' + s).trim().toLowerCase();
+  s = s.replace(/[\s　]+/g, '');
+  s = s.replace(/[.,;:!?。，、；：！？“”"'（）()【】\[\]<>《》]/g, '');
+  // full-width ASCII -> half-width
+  s = s.replace(/[！-～]/g, function (c) {
+    return String.fromCharCode(c.charCodeAt(0) - 0xfee0);
+  });
+  return s;
+}
+
+// How many blanks does a fill question have? Count underscore / ＿ runs.
+function fillBlankCount(question) {
+  var m = ('' + question).match(/(_{2,}|＿+)/g);
+  return m ? m.length : 0;
+}
+
+// Coerce a fill `answer` into an array (one entry per blank) of accepted
+// answer lists. Handles: string, [synonyms], [[blank1 syns],[blank2 syns]].
+function fillBlankAnswers(ans, nBlanks) {
+  if (nBlanks < 1) nBlanks = 1;
+  if (!Array.isArray(ans)) return padBlanks([[ans]], nBlanks);
+  if (ans.length && Array.isArray(ans[0])) return padBlanks(ans, nBlanks);
+  // flat array of strings
+  if (nBlanks === 1) return [ans];                 // synonyms for one blank
+  if (ans.length === nBlanks) {                    // one answer per blank
+    return ans.map(function (a) { return [a]; });
+  }
+  return padBlanks([ans], nBlanks);                // ambiguous -> all on blank 1
+}
+
+function padBlanks(arr, n) {
+  var out = arr.slice(0, n);
+  while (out.length < n) out.push(['']);
+  return out;
+}
+
+// ─── Build ───────────────────────────────────────────────────────────
+
+function build() {
+  var container = document.getElementById('questions-container');
+  if (!container) { console.error('ExamPass: questions-container not found'); return; }
+
+  // Stable-sort questions by section order so headings group correctly
+  // regardless of input order.
+  var order = LABELS.section_order || [];
+  Q.forEach(function (q, i) { q._i = i; });
+  Q.sort(function (a, b) {
+    var oa = order.indexOf(a.type); if (oa === -1) oa = 99;
+    var ob = order.indexOf(b.type); if (ob === -1) ob = 99;
+    return oa - ob || a._i - b._i;
+  });
+
+  var h = '';
+  var sec = '';
+  var titles = LABELS.section;
+
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    if (q.type !== sec) {
+      sec = q.type;
+      if (titles[q.type]) h += '<h3>' + titles[q.type] + '</h3>';
+    }
+
+    var qid = 'q' + i;
+    h += '<div class="q-card" id="card-' + qid + '">';
+    h += '<div class="q-num">' + (i + 1) + '. (' + q.points + ' ' + LABELS.points_suffix + ')</div>';
+
+    if (q.type === 'fill') {
+      h += '<div class="q-text">' + renderFill(q, qid) + '</div>';
+    } else {
+      h += '<div class="q-text">' + q.question + '</div>';
+    }
+
+    if (q.type === 'choice') {
+      var opts = q.options || [];
+      for (var j = 0; j < opts.length; j++) {
+        h += '<label class="option" id="opt-' + qid + '-' + j + '" onclick="sel(\'' + qid + '\',' + j + ')">';
+        h += '<input type="radio" name="' + qid + '" value="' + j + '">' + String.fromCharCode(65 + j) + '. ' + opts[j] + '</label>';
+      }
+    } else if (q.type === 'multi') {
+      var mopts = q.options || [];
+      for (var k = 0; k < mopts.length; k++) {
+        h += '<label class="option" id="opt-' + qid + '-' + k + '" onclick="toggle(\'' + qid + '\',' + k + ')">';
+        h += '<input type="checkbox" name="' + qid + '" value="' + k + '">' + String.fromCharCode(65 + k) + '. ' + mopts[k] + '</label>';
+      }
+    } else if (q.type === 'tf') {
+      h += '<label class="option" id="opt-' + qid + '-0" onclick="sel(\'' + qid + '\',0)">';
+      h += '<input type="radio" name="' + qid + '" value="0">' + LABELS.true_label + '</label>';
+      h += '<label class="option" id="opt-' + qid + '-1" onclick="sel(\'' + qid + '\',1)">';
+      h += '<input type="radio" name="' + qid + '" value="1">' + LABELS.false_label + '</label>';
+    } else if (q.type === 'fill') {
+      // inputs already rendered inline inside q-text
+    } else if (q.type === 'code') {
+      h += '<textarea class="q-textarea q-code" id="text-' + qid + '" placeholder="' + (LABELS.code_placeholder || LABELS.placeholder) + '" rows="8" spellcheck="false"></textarea>';
+    } else {
+      h += '<textarea class="q-textarea" id="text-' + qid + '" placeholder="' + LABELS.placeholder + '" rows="3"></textarea>';
+    }
+
+    h += '<div class="result" id="result-' + qid + '">';
+    h += '<span class="badge" id="badge-' + qid + '"></span><span id="correct-' + qid + '"></span>';
+    h += '<div class="explanation">' + (q.explanation || '') + '</div>';
+    if (q.pitfall) {
+      h += '<div class="pitfall">' + LABELS.pitfall_prefix + q.pitfall + '</div>';
+    }
+    h += '</div></div>';
+  }
+
+  container.innerHTML = h;
+
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise([container]).catch(function (err) {
+      console.error('MathJax typeset error:', err);
+    });
+  }
+}
+
+// Render fill question text with inline <input> boxes replacing blanks.
+function renderFill(q, qid) {
+  var nBlanks = fillBlankCount(q.question);
+  var k = 0;
+  var html = ('' + q.question).replace(/(_{2,}|＿+)/g, function () {
+    var inp = '<input type="text" class="fill-input" id="fill-' + qid + '-' + k + '" autocomplete="off" spellcheck="false">';
+    k++;
+    return inp;
+  });
+  if (k === 0) {
+    // No markers in text -> append boxes based on answer shape
+    var n = fillBlankAnswers(q.answer, 1).length;
+    var ans = q.answer;
+    if (Array.isArray(ans)) n = Array.isArray(ans[0]) ? ans.length : (ans.length || 1);
+    if (n < 1) n = 1;
+    html += '<div class="fill-row">';
+    for (var b = 0; b < n; b++) {
+      if (n > 1) html += '<span class="fill-tag">' + (b + 1) + '.</span>';
+      html += '<input type="text" class="fill-input" id="fill-' + qid + '-' + b + '" autocomplete="off" spellcheck="false">';
+    }
+    html += '</div>';
+  }
+  return html;
+}
+
+document.addEventListener('DOMContentLoaded', build);
+if (document.readyState === 'interactive' || document.readyState === 'complete') {
+  build();
+}
+
+// ─── Selection handlers ──────────────────────────────────────────────
+
+function sel(qid, idx) {
+  var prefix = 'opt-' + qid + '-';
+  var all = document.querySelectorAll('[id^="' + prefix + '"]');
+  for (var i = 0; i < all.length; i++) all[i].classList.remove('selected');
+  var target = document.getElementById('opt-' + qid + '-' + idx);
+  if (target) target.classList.add('selected');
+  var radio = document.querySelector('input[name="' + qid + '"][value="' + idx + '"]');
+  if (radio) radio.checked = true;
+}
+
+function toggle(qid, idx) {
+  var box = document.querySelector('input[name="' + qid + '"][value="' + idx + '"]');
+  var label = document.getElementById('opt-' + qid + '-' + idx);
+  if (!box) return;
+  box.checked = !box.checked;
+  if (label) label.classList.toggle('selected', box.checked);
+}
+
+// ─── Grading ─────────────────────────────────────────────────────────
+
+function gradeAll() {
+  var score = 0;
+  for (var i = 0; i < Q.length; i++) {
+    var q = Q[i];
+    var qid = 'q' + i;
+    var card = document.getElementById('card-' + qid);
+    var result = document.getElementById('result-' + qid);
+    var badge = document.getElementById('badge-' + qid);
+    var correctEl = document.getElementById('correct-' + qid);
+    if (!card || !result) continue;
+
+    result.style.display = 'block';
+
+    if (q.type === 'choice' || q.type === 'tf') {
+      score += gradeSingle(q, qid, card, badge, correctEl);
+    } else if (q.type === 'multi') {
+      score += gradeMulti(q, qid, card, badge, correctEl);
+    } else if (q.type === 'fill') {
+      score += gradeFill(q, qid, card, badge, correctEl);
+    } else {
+      card.classList.add('correct');
+      badge.className = 'badge badge-ref';
+      badge.textContent = LABELS.reference_label;
+    }
+  }
+
+  var sb = document.getElementById('score-box');
+  if (sb) {
+    sb.style.display = 'block';
+    document.getElementById('score-num').textContent = roundScore(score);
+    sb.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  var opts = document.querySelectorAll('.option');
+  for (var a = 0; a < opts.length; a++) opts[a].style.pointerEvents = 'none';
+  var tas = document.querySelectorAll('.q-textarea');
+  for (var b = 0; b < tas.length; b++) tas[b].disabled = true;
+  var fis = document.querySelectorAll('.fill-input');
+  for (var c = 0; c < fis.length; c++) fis[c].disabled = true;
+
+  var btn = document.getElementById('grade-btn');
+  if (btn) { btn.disabled = true; btn.textContent = LABELS.graded_label; }
+
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise().catch(function (err) {
+      console.error('MathJax typeset error:', err);
+    });
+  }
+}
+
+function roundScore(s) {
+  return Math.round(s * 10) / 10;
+}
+
+function gradeSingle(q, qid, card, badge, correctEl) {
+  var ansIdx = q.type === 'tf' ? tfAnswerIndex(q.answer) : choiceAnswerIndex(q.answer, q.options);
+  var radio = document.querySelector('input[name="' + qid + '"]:checked');
+  if (radio && parseInt(radio.value, 10) === ansIdx) {
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+    correctEl.innerHTML = '';
+    var ok = document.getElementById('opt-' + qid + '-' + ansIdx);
+    if (ok) ok.classList.add('correct-answer');
+    return q.points;
+  }
+  card.classList.add('wrong');
+  badge.className = 'badge badge-no';
+  badge.textContent = LABELS.wrong_label;
+  var ansText = q.type === 'choice'
+    ? String.fromCharCode(65 + ansIdx) + '. ' + (q.options ? q.options[ansIdx] : '')
+    : (ansIdx === 0 ? LABELS.true_label : LABELS.false_label);
+  correctEl.innerHTML = LABELS.answer_prefix + ansText;
+  if (radio) {
+    var wrongOpt = document.getElementById('opt-' + qid + '-' + radio.value);
+    if (wrongOpt) wrongOpt.classList.add('wrong-answer');
+  }
+  var corr = document.getElementById('opt-' + qid + '-' + ansIdx);
+  if (corr) corr.classList.add('correct-answer');
+  return 0;
+}
+
+function gradeMulti(q, qid, card, badge, correctEl) {
+  var want = multiAnswerSet(q.answer, q.options);
+  var wantKeys = Object.keys(want).map(Number);
+  var checked = document.querySelectorAll('input[name="' + qid + '"]:checked');
+  var picked = [];
+  for (var i = 0; i < checked.length; i++) picked.push(parseInt(checked[i].value, 10));
+
+  var anyWrong = false, hitCorrect = 0;
+  for (var p = 0; p < picked.length; p++) {
+    if (want[picked[p]]) hitCorrect++;
+    else anyWrong = true;
+  }
+
+  // reveal correct / wrong option markers
+  var mopts = q.options || [];
+  for (var j = 0; j < mopts.length; j++) {
+    var el = document.getElementById('opt-' + qid + '-' + j);
+    if (!el) continue;
+    if (want[j]) el.classList.add('correct-answer');
+    else if (picked.indexOf(j) !== -1) el.classList.add('wrong-answer');
+  }
+
+  var earned;
+  if (!anyWrong && hitCorrect === wantKeys.length && picked.length === wantKeys.length) {
+    earned = q.points;
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+    correctEl.innerHTML = '';
+  } else if (!anyWrong && hitCorrect > 0) {
+    // 少选不错选 -> partial credit
+    earned = roundScore(q.points * hitCorrect / wantKeys.length);
+    card.classList.add('partial');
+    badge.className = 'badge badge-partial';
+    badge.textContent = LABELS.partial_label;
+    correctEl.innerHTML = LABELS.answer_prefix + multiAnswerText(wantKeys, mopts);
+  } else {
+    earned = 0;
+    card.classList.add('wrong');
+    badge.className = 'badge badge-no';
+    badge.textContent = LABELS.wrong_label;
+    correctEl.innerHTML = LABELS.answer_prefix + multiAnswerText(wantKeys, mopts);
+  }
+  return earned;
+}
+
+function multiAnswerText(keys, options) {
+  return keys.sort(function (a, b) { return a - b; }).map(function (k) {
+    return String.fromCharCode(65 + k) + '. ' + (options ? options[k] : '');
+  }).join('  ');
+}
+
+function gradeFill(q, qid, card, badge, correctEl) {
+  var nBlanks = fillBlankCount(q.question);
+  var blanks = fillBlankAnswers(q.answer, nBlanks);
+  var n = blanks.length;
+  var hit = 0;
+  var displays = [];
+
+  for (var b = 0; b < n; b++) {
+    var inp = document.getElementById('fill-' + qid + '-' + b);
+    var accepted = blanks[b] || [''];
+    var user = inp ? normText(inp.value) : '';
+    var ok = false;
+    for (var a = 0; a < accepted.length; a++) {
+      if (accepted[a] !== '' && normText(accepted[a]) === user && user !== '') { ok = true; break; }
+    }
+    if (inp) inp.classList.add(ok ? 'fill-ok' : 'fill-no');
+    if (ok) hit++;
+    displays.push((n > 1 ? (b + 1) + '. ' : '') + accepted.filter(function (x) { return x !== ''; }).join(' / '));
+  }
+
+  var earned = roundScore(q.points * hit / n);
+  correctEl.innerHTML = LABELS.answer_prefix + displays.join('   ');
+
+  if (hit === n) {
+    card.classList.add('correct');
+    badge.className = 'badge badge-ok';
+    badge.textContent = LABELS.correct_label;
+  } else if (hit > 0) {
+    card.classList.add('partial');
+    badge.className = 'badge badge-partial';
+    badge.textContent = LABELS.partial_label;
+  } else {
+    card.classList.add('wrong');
+    badge.className = 'badge badge-no';
+    badge.textContent = LABELS.wrong_label;
+  }
+  return earned;
+}
+
+</script>
+</body>
+</html>

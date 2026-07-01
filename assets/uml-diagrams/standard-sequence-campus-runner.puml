@@ -1,0 +1,24 @@
+@startuml
+title 校园跑腿APP下单顺序图（标准校验版）
+skinparam defaultFontName "PingFang SC"
+actor 用户
+participant "APP客户端" as APP
+participant "后台服务器" as Server
+participant "跑腿员APP" as Runner
+
+用户 -> APP : 提交跑腿需求
+activate APP
+APP -> Server : 发送订单信息
+activate Server
+Server -> Server : 验证用户身份
+Server -> Server : 创建订单
+Server -> Runner : 推送订单信息
+activate Runner
+Runner --> Server : 接单确认
+deactivate Runner
+Server -> Server : 更新订单状态
+Server --> APP : 返回接单结果
+deactivate Server
+APP --> 用户 : 显示已有跑腿员接单
+deactivate APP
+@enduml

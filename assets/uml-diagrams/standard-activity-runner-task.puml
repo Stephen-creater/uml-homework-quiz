@@ -1,0 +1,30 @@
+@startuml
+title 跑腿任务发布活动图（标准校验版）
+skinparam defaultFontName "PingFang SC"
+
+|用户|
+start
+:填写并提交任务;
+
+|系统|
+:检查任务信息;
+if (信息完整?) then ([是])
+  fork
+    :费用估算;
+  fork again
+    :匹配附近跑腿员;
+  end fork
+  |用户|
+  :确认发布;
+  |系统|
+  :生成任务;
+  |跑腿员APP|
+  :接收任务通知;
+  stop
+else ([否])
+  |系统|
+  :提示修改;
+  |用户|
+  :填写并提交任务;
+endif
+@enduml

@@ -1,0 +1,408 @@
+[
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "在软件模型中，用于描述软件“向用户所能够提供的外在特性（如目标、功能）”的模型是（ ）。",
+    "options": [
+      "业务模型",
+      "需求模型",
+      "逻辑模型",
+      "设计模型"
+    ],
+    "answer": 1,
+    "explanation": "需求模型面向用户和功能，回答系统对外提供什么。逻辑模型和设计模型更偏内部结构。",
+    "pitfall": "看到“用户能看到的功能/目标/外在特性”，优先想到需求模型。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "在面向对象方法中，把对象的属性和操作结合成一个独立的系统单位，并隐藏其内部细节的过程称为（ ）。",
+    "options": [
+      "抽象",
+      "封装",
+      "继承",
+      "多态"
+    ],
+    "answer": 1,
+    "explanation": "封装把属性和操作组合在对象/类中，并隐藏内部实现细节。",
+    "pitfall": "抽象是提取共同本质，不等于隐藏内部实现。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "关于UML的描述，以下哪项是正确的？",
+    "options": [
+      "UML是一种面向对象的高级编程语言，可以直接编译执行",
+      "UML是一种图形化的建模语言，与具体编程语言无关",
+      "UML只能用于描述软件系统的静态结构，无法描述动态行为",
+      "UML是由微软公司开发并维护的私有标准"
+    ],
+    "answer": 1,
+    "explanation": "UML是统一建模语言，是图形化、标准化的建模语言，不依赖具体编程语言，也不能直接编译。",
+    "pitfall": "UML不是编程语言，也不只描述静态结构。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "【支付模块】在处理订单时需要临时调用【短信通知接口】，这两者之间的关系最适合用哪种UML关系表示？",
+    "options": [
+      "关联关系（Association）",
+      "泛化关系（Generalization）",
+      "依赖关系（Dependency）",
+      "实现关系（Realization）"
+    ],
+    "answer": 2,
+    "explanation": "临时调用、方法中用到、短期使用，属于依赖关系。",
+    "pitfall": "长期持有才更像关联；接口实现才是实现关系。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "在UML类图中，属性前的符号 # 表示该属性的可见性为？",
+    "options": [
+      "public，任何类均可访问",
+      "private，只有本类可以访问",
+      "protected，本类及其子类可以访问",
+      "package，同一包内的类可以访问"
+    ],
+    "answer": 2,
+    "explanation": "`#` 表示 protected，本类和子类可以访问。",
+    "pitfall": "四个符号固定背：+ public，- private，# protected，~ package。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "某开发团队需要向运维工程师展示系统部署在哪些服务器上、各服务器之间如何连接。他们最应该提供哪种UML图？",
+    "options": [
+      "构件图（Component Diagram）",
+      "部署图（Deployment Diagram）",
+      "活动图（Activity Diagram）",
+      "顺序图（Sequence Diagram）"
+    ],
+    "answer": 1,
+    "explanation": "服务器、节点、物理连接、运维部署，对应部署图。",
+    "pitfall": "构件图管软件模块，不管服务器物理拓扑。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "关于UML中顺序图和协作图的关系，以下描述最准确的是？",
+    "options": [
+      "顺序图描述静态结构，协作图描述动态行为，两者互补",
+      "两者都属于交互图，描述信息完全等价，可以互相转化",
+      "顺序图强调对象间的组织结构，协作图强调消息的时间顺序",
+      "顺序图用于需求阶段，协作图用于设计阶段，适用阶段不同"
+    ],
+    "answer": 1,
+    "explanation": "顺序图和通信图/协作图都属于交互图，语义基本等价，可以互相转换。顺序图强调时间，通信图强调对象结构。",
+    "pitfall": "选项C把两者侧重点反了。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "以下哪个场景应该使用包含关系（Include）而非扩展关系（Extend）？",
+    "options": [
+      "用户下订单时，如果有优惠券可以使用",
+      "用户登录系统时，必须验证用户名和密码",
+      "用户浏览商品时，可以添加到收藏夹",
+      "用户支付订单时，可以选择货到付款"
+    ],
+    "answer": 1,
+    "explanation": "include表示每次必须执行的子功能。登录必须验证用户名和密码，因此是include。",
+    "pitfall": "可选、可以、如果有，通常更接近extend。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "在用例图中，关于系统边界的说法，错误的是（ ）。",
+    "options": [
+      "系统边界用矩形框表示",
+      "参与者应该在系统边界外",
+      "用例应该在系统边界内",
+      "系统边界是必须绘制的元素"
+    ],
+    "answer": 3,
+    "explanation": "系统边界通常建议画，考试作图也建议画；但理论上它不是绝对必须元素。A/B/C是标准画法。",
+    "pitfall": "这题按理论口径选D；如果画图题，仍要把边界画出来。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "用例描述的8要素中，不包括（ ）。",
+    "options": [
+      "用例名称",
+      "参与者",
+      "系统架构",
+      "后置条件"
+    ],
+    "answer": 2,
+    "explanation": "用例描述写需求和事件流，不写系统架构。",
+    "pitfall": "用例图/用例描述回答用户视角的功能，不回答内部架构。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "在在线选课系统中，学生（Student）与课程（Course）是多对多关系。在UML类图中，正确的处理方式是（ ）。",
+    "options": [
+      "直接用一条关联线连接Student和Course，标注 * : *",
+      "引入EnrollmentRecord（选课记录）类，将多对多拆分为两个一对多",
+      "用组合关系连接Student和Course",
+      "用依赖关系连接Student和Course"
+    ],
+    "answer": 1,
+    "explanation": "多对多关系本身有成绩、选课时间等属性时，应引入关联类/中间类。",
+    "pitfall": "看到“多对多 + 附加信息”，优先想中间类。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "在顺序图中，消息表达式 [x>0] 2.1: result := calculate(price) 的含义是（ ）。",
+    "options": [
+      "第2步的第1个子步骤，无条件调用 calculate",
+      "当 x>0 时，执行第2.1步，调用 calculate 操作，参数为 price，返回值赋给 result",
+      "循环执行 2.1 步，共计算 x 次",
+      "第2步和第1步同时执行 calculate 操作"
+    ],
+    "answer": 1,
+    "explanation": "`[x>0]`是守卫条件，`2.1`是序号，`result :=`表示接收返回值，`price`是参数。",
+    "pitfall": "方括号在这里不是循环次数，而是条件。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "在顺序图中，下列哪个组合片段等价于编程中的 if...else 语句？",
+    "options": [
+      "loop",
+      "opt",
+      "alt",
+      "par"
+    ],
+    "answer": 2,
+    "explanation": "`alt`表示多分支选择，对应if...else。",
+    "pitfall": "`opt`只有if没有else，`loop`是循环，`par`是并行。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "某系统的用例描述中包含事件流：如果用户余额充足，系统扣款并发货；如果余额不足，系统提示用户充值。在顺序图中表达这一逻辑，应该使用的组合片段是（ ），该逻辑在通信图中（ ）。",
+    "options": [
+      "alt；可以直接表示",
+      "opt；可以直接表示",
+      "alt；无法直接表示",
+      "loop；无法直接表示"
+    ],
+    "answer": 2,
+    "explanation": "if...else用alt；通信图不支持alt/loop/opt等组合片段，复杂分支无法直接表达。",
+    "pitfall": "顺序图适合复杂时序和分支，通信图适合对象协作结构。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "智能选课系统中，学生提交选课申请后，系统需要同时检查课程容量、先修课、时间冲突，三项全部通过后才能确认成功。活动图中应使用（ ）。",
+    "options": [
+      "三个分支（菱形）+ 三个合并（菱形）",
+      "一个分叉（粗横线）+ 一个汇合（粗横线）",
+      "三个分支（菱形）+ 一个汇合（粗横线）",
+      "一个分叉（粗横线）+ 三个合并（菱形）"
+    ],
+    "answer": 1,
+    "explanation": "同时做多项检查是并发，全部完成后继续是同步，因此用分叉+汇合。",
+    "pitfall": "条件二选一用菱形；并发全都做用粗线。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "商品退货流程涉及顾客、客服、仓库、财务。使用活动图建模时，最合理的是（ ）。",
+    "options": [
+      "不使用泳道，将所有活动顺序排列",
+      "使用4个泳道，每个活动放入对应泳道",
+      "使用2个泳道，将客服、仓库、财务合并为平台",
+      "使用泳道，并将审核申请同时放入客服和仓库两个泳道"
+    ],
+    "answer": 1,
+    "explanation": "泳道表示职责归属。题干明确四个角色，使用四个泳道最清晰。",
+    "pitfall": "一个活动只能属于一个泳道。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "用户账号对象的以下属性中，最适合用状态图建模的是（ ）。",
+    "options": [
+      "用户昵称 nickname，任意字符串",
+      "账号余额 balance，任意数值",
+      "账号状态 status，正常/冻结/封禁/注销",
+      "注册日期 registerDate，日期值"
+    ],
+    "answer": 2,
+    "explanation": "状态图适合有限枚举状态、有明确转移规则、业务重要的属性。",
+    "pitfall": "任意字符串、任意数值、普通日期通常不适合画状态图。"
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "在UML中，构件图主要用于描述（ ）。",
+    "options": [
+      "系统的功能需求",
+      "对象之间的交互过程",
+      "软件模块的组织与依赖关系",
+      "系统的硬件拓扑结构"
+    ],
+    "answer": 2,
+    "explanation": "构件图描述软件构件、接口和依赖关系。",
+    "pitfall": "硬件拓扑是部署图，功能需求是用例图。"
+  },
+  {
+    "type": "choice",
+    "points": 2,
+    "question": "在部署图中，两个节点之间的连线表示（ ）。",
+    "options": [
+      "继承关系",
+      "依赖关系",
+      "通信路径（物理连接）",
+      "关联关系"
+    ],
+    "answer": 2,
+    "explanation": "部署图节点之间连线表示通信路径或物理连接。",
+    "pitfall": "部署图是硬件/运行环境视角，不是类之间的继承或关联。"
+  },
+  {
+    "type": "choice",
+    "points": 2,
+    "question": "自动售货机中，投币后从“选择商品”变为“支付中”，只有当投币金额不低于商品价格时才能转移。“投币金额>=商品价格”属于（ ）。",
+    "options": [
+      "触发事件",
+      "守卫条件",
+      "动作",
+      "入口动作"
+    ],
+    "answer": 1,
+    "explanation": "这是转移发生的附加布尔条件，属于守卫条件。",
+    "pitfall": "事件回答发生了什么，守卫条件回答满足什么条件。"
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "UML中，约束和标记值都使用大括号 { } 表示，两者的本质区别在于：约束是条件判断，标记值是信息描述。",
+    "options": [],
+    "answer": true,
+    "explanation": "约束限制模型元素必须满足的条件；标记值补充模型元素的属性信息。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "状态图既可以用于逻辑视图，也可以用于进程视图，是唯一归属两个视图的UML图。",
+    "options": [],
+    "answer": false,
+    "explanation": "状态图可出现在逻辑视图和进程视图中，但顺序图也可同时出现在这两个视图中，所以“唯一”错误。",
+    "pitfall": "判断题看到“唯一、必须、只能”要警惕。"
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "顺序图的纵轴代表时间的流逝，从上到下表示消息发生的先后顺序。",
+    "options": [],
+    "answer": true,
+    "explanation": "顺序图强调时间顺序，纵向从上到下表示消息先后。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "接口只定义方法的名称和参数，不提供具体实现。一个类可以实现多个接口。",
+    "options": [],
+    "answer": true,
+    "explanation": "接口定义服务契约，不提供具体实现；类可以实现多个接口。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "扩展关系中，基础用例知道扩展用例的存在。",
+    "options": [],
+    "answer": false,
+    "explanation": "extend中基础用例不知道扩展用例的存在；扩展用例在条件满足时扩展基础用例。",
+    "pitfall": "include是基础用例依赖被包含用例；extend是基础用例可独立完成。"
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "在顺序图中，如果某个对象是在交互过程中被创建的，该对象应该画在图的顶部，与其他预先存在的对象并排。",
+    "options": [],
+    "answer": false,
+    "explanation": "动态创建的对象应画在创建消息对应的垂直位置，而不是顶部。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "活动图中的分支要求所有守卫条件必须互斥且完备。",
+    "options": [],
+    "answer": true,
+    "explanation": "分支条件互斥避免一件事同时走多条路，完备避免没有路可走。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "在活动图中，合并节点处需要等待所有入边路径都到达后才能继续执行。",
+    "options": [],
+    "answer": false,
+    "explanation": "合并Merge不等待，因为分支一次只走一条；汇合Join才等待所有并发路径完成。",
+    "pitfall": "合并=OR，汇合=AND。"
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "entry/动作和do/活动的区别在于：entry动作是进入状态时执行一次的瞬间操作，而do活动是在状态期间持续执行的、可被中断的操作。",
+    "options": [],
+    "answer": true,
+    "explanation": "entry进入状态执行一次；do在状态期间持续执行；exit离开状态执行。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "活动图适合描述“用户下单到收货的完整流程”，状态图适合描述“一个订单从创建到完成的状态变化”。",
+    "options": [],
+    "answer": true,
+    "explanation": "活动图看流程，状态图看对象生命周期。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "更换一个构件时，只要保持接口不变，就不会影响依赖该接口的其他构件。",
+    "options": [],
+    "answer": true,
+    "explanation": "构件通过接口协作。接口契约不变，替换构件通常不影响依赖者。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "在软件开发流程中，构件图和部署图通常在需求分析阶段绘制。",
+    "options": [],
+    "answer": false,
+    "explanation": "构件图偏实现视图，部署图偏部署视图，不是需求分析阶段的主要图。",
+    "pitfall": ""
+  },
+  {
+    "type": "comprehensive",
+    "points": 6,
+    "question": "识图题：给定图中有用户、共享单车APP、后台服务器、智能车锁四条生命线，消息按1到7从上到下发送。请说明该图类型、用途和交互过程。",
+    "options": [],
+    "answer": -1,
+    "explanation": "<strong>参考答案</strong>：这是顺序图。顺序图用于按时间顺序描述对象之间的消息交互。过程：用户扫描二维码；APP发送解锁请求给后台服务器；服务器自调用验证用户资格；服务器向智能车锁发送解锁指令；车锁返回解锁成功确认；服务器向APP返回解锁结果；APP向用户显示解锁成功。",
+    "pitfall": "识图题固定三步：图类型、用途、按编号复述消息。"
+  },
+  {
+    "type": "comprehensive",
+    "points": 12,
+    "question": "画图题：校园跑腿APP中，用户提交跑腿需求，APP发订单到服务器，服务器验证用户、创建订单、推送给跑腿员APP，跑腿员确认接单，服务器更新状态并返回接单结果，APP显示已有跑腿员接单。请画顺序图。",
+    "options": [],
+    "answer": -1,
+    "explanation": "<strong>参考答案</strong>：对象为用户、APP客户端、后台服务器、跑腿员APP。消息顺序：用户->APP提交需求；APP->服务器发送订单信息；服务器->服务器身份验证；服务器->服务器创建订单；服务器->跑腿员APP推送订单；跑腿员APP->服务器接单确认；服务器->服务器更新订单状态；服务器->APP返回接单结果；APP->用户显示已有跑腿员接单。",
+    "pitfall": "后台内部处理画自调用；返回结果可用虚线；对象顺序不要漏。"
+  }
+]

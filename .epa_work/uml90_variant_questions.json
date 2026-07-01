@@ -1,0 +1,408 @@
+[
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "某系统文档要描述“用户能完成哪些业务功能、系统对外承诺什么服务”。这类模型最接近（ ）。",
+    "options": [
+      "业务模型",
+      "需求模型",
+      "实现模型",
+      "部署模型"
+    ],
+    "answer": 1,
+    "explanation": "用户能完成的功能和系统对外服务属于需求模型。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "把“学生”的姓名、学号和“选课、退课”等操作封装在同一个类中，并不暴露内部数据细节，体现的是（ ）。",
+    "options": [
+      "抽象",
+      "封装",
+      "继承",
+      "泛化"
+    ],
+    "answer": 1,
+    "explanation": "属性+操作+隐藏内部细节就是封装。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "下列关于UML的说法，正确的是（ ）。",
+    "options": [
+      "UML图可以直接交给编译器运行",
+      "UML用于统一表达软件模型，与Java/Python等语言无关",
+      "UML只能画类图，不能画行为",
+      "UML是数据库查询语言"
+    ],
+    "answer": 1,
+    "explanation": "UML是图形化建模语言，不是可编译语言，也不限于类图。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "订单服务在生成订单号时，临时调用一次编号生成器。类图中更适合表示为（ ）。",
+    "options": [
+      "关联",
+      "依赖",
+      "组合",
+      "泛化"
+    ],
+    "answer": 1,
+    "explanation": "方法中临时调用、短期使用是依赖关系。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "类图中属性前的 `-` 表示（ ）。",
+    "options": [
+      "public",
+      "private",
+      "protected",
+      "package"
+    ],
+    "answer": 1,
+    "explanation": "`-`表示private，仅本类可访问。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "要说明Web服务器、数据库服务器和客户端设备之间如何连接，最合适的图是（ ）。",
+    "options": [
+      "构件图",
+      "部署图",
+      "用例图",
+      "通信图"
+    ],
+    "answer": 1,
+    "explanation": "服务器和物理连接是部署图。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "顺序图和通信图都能描述对象交互，但顺序图更强调（ ）。",
+    "options": [
+      "时间顺序",
+      "硬件节点",
+      "软件模块依赖",
+      "类的继承层次"
+    ],
+    "answer": 0,
+    "explanation": "顺序图看时间顺序，通信图看对象结构。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "“提交订单”每次都必须先“校验库存”，两者适合建模为（ ）。",
+    "options": [
+      "extend",
+      "include",
+      "泛化",
+      "聚合"
+    ],
+    "answer": 1,
+    "explanation": "每次必须执行的公共子步骤是include。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "关于用例图系统边界，下列说法最不准确的是（ ）。",
+    "options": [
+      "用矩形框表示系统范围",
+      "参与者通常在边界外",
+      "用例通常在边界内",
+      "没有系统边界，用例图一定无效"
+    ],
+    "answer": 3,
+    "explanation": "系统边界建议画，但不是绝对必需。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "下列哪一项通常不属于用例描述的内容？",
+    "options": [
+      "基本事件流",
+      "扩展事件流",
+      "前置条件",
+      "服务器部署拓扑"
+    ],
+    "answer": 3,
+    "explanation": "服务器部署拓扑属于部署设计，不属于用例描述。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "用户与商品之间存在收藏关系，收藏关系还记录收藏时间和备注。类图中应（ ）。",
+    "options": [
+      "只画用户到商品的一条依赖线",
+      "引入收藏记录类连接用户和商品",
+      "用组合表示用户拥有商品",
+      "用实现关系表示"
+    ],
+    "answer": 1,
+    "explanation": "多对多关系带附加属性，应引入中间类/关联类。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "消息表达式 `[stock>0] 1.2: ok := reserve(item)` 表示（ ）。",
+    "options": [
+      "无条件执行reserve",
+      "库存大于0时执行第1.2步，返回值赋给ok",
+      "循环reserve stock次",
+      "第1步和第2步并行"
+    ],
+    "answer": 1,
+    "explanation": "方括号是守卫条件，`ok :=`接收返回值。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "顺序图中表达“如果审核通过则发布，否则退回修改”，应使用（ ）。",
+    "options": [
+      "loop",
+      "alt",
+      "par",
+      "ref"
+    ],
+    "answer": 1,
+    "explanation": "if...else分支使用alt。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "“余额足够扣款，余额不足提示充值”这种分支逻辑在顺序图和通信图中的处理，正确的是（ ）。",
+    "options": [
+      "顺序图用alt；通信图难以直接表达组合片段",
+      "顺序图用loop；通信图用alt",
+      "两者都必须用部署图表达",
+      "通信图比顺序图更适合复杂分支"
+    ],
+    "answer": 0,
+    "explanation": "顺序图支持组合片段；通信图不支持alt/loop/opt。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "系统同时进行实名认证、黑名单检查和余额检查，全部完成后继续。活动图应使用（ ）。",
+    "options": [
+      "判断+合并",
+      "分叉+汇合",
+      "用例包含",
+      "状态转移"
+    ],
+    "answer": 1,
+    "explanation": "同时做并等待全部完成是分叉+汇合。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "请假审批流程涉及学生、辅导员、学院、教务四个责任方。活动图中最好使用（ ）。",
+    "options": [
+      "泳道",
+      "部署节点",
+      "泛化",
+      "组合片段alt"
+    ],
+    "answer": 0,
+    "explanation": "泳道用于表示不同角色的职责归属。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "以下最适合画状态图的是（ ）。",
+    "options": [
+      "文章状态：草稿/待审核/已发布/已下架",
+      "文章标题：任意字符串",
+      "文章字数：任意数值",
+      "创建时间：日期"
+    ],
+    "answer": 0,
+    "explanation": "有限枚举状态、有清晰转换规则，适合状态图。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 3,
+    "question": "要表示订单服务、支付服务、消息队列之间的软件依赖，应使用（ ）。",
+    "options": [
+      "部署图",
+      "构件图",
+      "状态图",
+      "活动图"
+    ],
+    "answer": 1,
+    "explanation": "软件模块组织与依赖是构件图。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 2,
+    "question": "部署图中“客户端手机”与“应用服务器”之间的连线通常表示（ ）。",
+    "options": [
+      "通信路径",
+      "继承",
+      "聚合",
+      "实现"
+    ],
+    "answer": 0,
+    "explanation": "节点间连线表示通信路径/物理连接。",
+    "pitfall": ""
+  },
+  {
+    "type": "choice",
+    "points": 2,
+    "question": "状态转移标注“提交申请 [资料完整] / 进入审核”中，[资料完整] 是（ ）。",
+    "options": [
+      "事件",
+      "守卫条件",
+      "动作",
+      "状态名"
+    ],
+    "answer": 1,
+    "explanation": "方括号中的布尔条件是守卫条件。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "标记值用于补充模型元素的信息，约束用于限制模型元素必须满足的条件。",
+    "options": [],
+    "answer": true,
+    "explanation": "这正是标记值和约束的区别。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "只要一张图能描述对象生命周期，它就一定是活动图。",
+    "options": [],
+    "answer": false,
+    "explanation": "对象生命周期是状态图；活动图描述业务流程。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "通信图没有显式时间轴，因此需要通过消息编号表达先后顺序。",
+    "options": [],
+    "answer": true,
+    "explanation": "通信图靠编号表达顺序。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "接口规定服务操作，类可以通过实现关系实现接口。",
+    "options": [],
+    "answer": true,
+    "explanation": "实现关系用于类实现接口。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "include关系中，基础用例不依赖被包含用例，去掉被包含用例仍能完成。",
+    "options": [],
+    "answer": false,
+    "explanation": "include表示基础用例必然执行并依赖被包含用例。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "顺序图中动态创建对象时，应把对象放在创建消息出现的位置附近。",
+    "options": [],
+    "answer": true,
+    "explanation": "动态创建对象不放顶部，而放在创建消息对应位置。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "活动图分支的守卫条件可以重叠，因为系统会自动选择最优路径。",
+    "options": [],
+    "answer": false,
+    "explanation": "守卫条件应互斥且完备。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "汇合Join要等待所有并发路径完成，合并Merge通常不等待。",
+    "options": [],
+    "answer": true,
+    "explanation": "汇合处理AND同步，合并处理OR路径归并。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "do活动是在状态中持续执行的活动，不同于进入状态时执行一次的entry动作。",
+    "options": [],
+    "answer": true,
+    "explanation": "entry一次，do持续。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "要描述“订单从待支付到已支付再到已完成”，状态图比活动图更贴切。",
+    "options": [],
+    "answer": true,
+    "explanation": "这是订单对象状态变化。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "只要构件对外接口保持不变，替换内部实现通常不会影响调用方。",
+    "options": [],
+    "answer": true,
+    "explanation": "这是接口隔离和构件替换的意义。",
+    "pitfall": ""
+  },
+  {
+    "type": "tf",
+    "points": 3,
+    "question": "部署图主要在描述需求阶段使用，用来列出用户能做哪些功能。",
+    "options": [],
+    "answer": false,
+    "explanation": "列功能是用例图；部署图是物理部署视图。",
+    "pitfall": ""
+  },
+  {
+    "type": "comprehensive",
+    "points": 6,
+    "question": "变式识图：某图中有用户、外卖APP、订单服务器、支付系统四条生命线，消息从上到下依次为提交订单、发起支付、验证支付、返回支付结果、显示成功。请按识图题模板作答。",
+    "options": [],
+    "answer": -1,
+    "explanation": "<strong>参考答案</strong>：这是顺序图。用途是按时间顺序描述对象/参与者之间的消息交互。过程：用户向外卖APP提交订单；APP向订单服务器发起支付；订单服务器向支付系统验证支付；支付系统返回支付结果；订单服务器或APP向用户显示支付成功。",
+    "pitfall": "先判顺序图，再写用途，再按编号复述。"
+  },
+  {
+    "type": "comprehensive",
+    "points": 12,
+    "question": "变式画图：图书馆借书APP中，用户提交借书请求，APP发送请求给后台，后台验证用户资格、创建借阅记录、通知馆员系统，馆员确认取书后后台更新借阅状态并返回结果，APP显示借阅成功。请画顺序图。",
+    "options": [],
+    "answer": -1,
+    "explanation": "<strong>参考答案</strong>：对象为用户、借书APP、后台服务器、馆员系统。消息顺序：用户->APP提交借书请求；APP->后台发送请求；后台->后台验证用户资格；后台->后台创建借阅记录；后台->馆员系统通知取书；馆员系统->后台确认取书；后台->后台更新借阅状态；后台->APP返回结果；APP->用户显示借阅成功。",
+    "pitfall": "这是第34题同构变式，换业务场景但骨架不变。"
+  }
+]

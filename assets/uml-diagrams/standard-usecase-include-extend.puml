@@ -1,0 +1,19 @@
+@startuml
+title 用例图 include / extend 示例（标准校验版）
+skinparam defaultFontName "PingFang SC"
+left to right direction
+
+actor 用户
+rectangle "校园跑腿APP" {
+  usecase "登录" as UCLogin
+  usecase "发布跑腿需求" as UCPublish
+  usecase "验证身份" as UCVerify
+  usecase "查看订单状态" as UCView
+}
+
+用户 -- UCLogin
+用户 -- UCPublish
+用户 -- UCView
+UCPublish ..> UCVerify : <<include>>
+UCView ..> UCPublish : <<extend>>\n可选查看
+@enduml

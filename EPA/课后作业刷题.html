@@ -1,0 +1,3406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UML课后作业刷题</title>
+<style>
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #f7f9fb;
+  --surface-3: #edf2f7;
+  --text: #171b21;
+  --muted: #67717f;
+  --line: #d9e0e8;
+  --line-strong: #b8c3cf;
+  --accent: #1d4ed8;
+  --accent-strong: #173ea8;
+  --accent-soft: #e8f0ff;
+  --ok: #167346;
+  --ok-soft: #e7f6ed;
+  --bad: #b44715;
+  --bad-soft: #fff0e6;
+  --seen: #7c5b13;
+  --seen-soft: #fff7d6;
+  --radius: 8px;
+  --shadow: 0 18px 42px rgba(31, 42, 55, 0.12);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, #f8fafc 0, var(--bg) 210px, #e7ebf0 100%);
+  color: var(--text);
+  font-family: "Avenir Next", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+}
+button, select, input { font: inherit; }
+button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 9px 13px;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease, color 120ms ease;
+}
+button:hover { border-color: var(--line-strong); }
+button:active { transform: translateY(1px); }
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+button.primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+button.ghost { background: transparent; }
+.app {
+  width: min(980px, calc(100vw - 28px));
+  margin: 0 auto;
+  padding: 20px 0 34px;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(74px, 1fr));
+  gap: 8px;
+  min-width: 246px;
+}
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 9px 11px;
+  box-shadow: 0 8px 20px rgba(31, 42, 55, 0.06);
+}
+.stat strong { display: block; font-size: 22px; line-height: 1; }
+.stat span { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.filters {
+  display: grid;
+  grid-template-columns: minmax(160px, 1.1fr) minmax(220px, 1.4fr) minmax(220px, 1.4fr) minmax(160px, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+  padding: 12px;
+}
+.field { margin: 0; }
+.field label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 5px;
+}
+select, input[type="search"] {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 10px 11px;
+  min-height: 42px;
+  outline: none;
+}
+select:focus, input[type="search"]:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.seg {
+  display: flex;
+  gap: 6px;
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 4px;
+  min-height: 42px;
+}
+.seg button {
+  flex: 1;
+  min-width: 58px;
+  border-color: transparent;
+  background: transparent;
+  padding: 7px 9px;
+}
+.seg button.active {
+  border-color: #c7d8ff;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.08);
+}
+.filter-actions {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 7px;
+  margin: 0;
+  min-width: 226px;
+}
+.filter-actions button { min-height: 42px; background: var(--surface-2); }
+.filter-actions .mistake-entry {
+  background: var(--bad-soft);
+  border-color: #f0aa82;
+  color: var(--bad);
+  font-weight: 800;
+}
+.question-card {
+  padding: 24px;
+  min-height: 0;
+  border-top: 4px solid var(--accent);
+}
+.q-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: #4b5563;
+  background: var(--surface-3);
+  margin-right: 4px;
+}
+.q-count {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 800;
+}
+.question {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 12px 0 18px;
+}
+.options {
+  display: grid;
+  gap: 9px;
+}
+.option {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  text-align: left;
+  padding: 13px 14px;
+  min-height: 54px;
+  background: var(--surface-2);
+}
+.option .key {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 700;
+  background: var(--surface);
+}
+.option .text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-top: 2px;
+}
+.option.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.option.correct {
+  border-color: #8bd0a0;
+  background: var(--ok-soft);
+}
+.option.correct .key {
+  background: var(--ok);
+  color: #fff;
+  border-color: var(--ok);
+}
+.option.wrong {
+  border-color: #f0aa82;
+  background: var(--bad-soft);
+}
+.option.wrong .key {
+  background: var(--bad);
+  color: #fff;
+  border-color: var(--bad);
+}
+.result {
+  display: none;
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+  background: #fbfcfe;
+}
+.result.show { display: block; }
+.result-title {
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+.result-title.ok { color: var(--ok); }
+.result-title.bad { color: var(--bad); }
+.result-title.seen { color: var(--seen); }
+.answer-line {
+  background: var(--surface-3);
+  border-radius: var(--radius);
+  padding: 9px 11px;
+  margin-bottom: 9px;
+}
+.explanation {
+  white-space: pre-wrap;
+  color: #374151;
+  font-size: 15px;
+}
+.explanation-label {
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--text);
+  font-weight: 800;
+}
+.nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.nav-actions button { min-height: 40px; }
+.list {
+  margin-top: 12px;
+  padding: 13px;
+  box-shadow: 0 10px 28px rgba(31, 42, 55, 0.08);
+}
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.jump-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(39px, 1fr));
+  gap: 6px;
+}
+.jump {
+  height: 34px;
+  padding: 0;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+.jump.current { border-color: var(--accent); color: var(--accent); font-weight: 800; }
+.jump.revealed { background: var(--seen-soft); border-color: #ead487; color: var(--seen); }
+.jump.done-ok { background: var(--ok-soft); border-color: #9bd5ac; color: var(--ok); }
+.jump.done-bad,
+.jump.mistake { background: var(--bad-soft); border-color: #efb08b; color: var(--bad); }
+.empty {
+  padding: 42px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+@media (max-width: 940px) {
+  .topbar { display: block; }
+  .stats { margin-top: 14px; min-width: 0; }
+  .filters { grid-template-columns: 1fr 1fr; }
+  .filter-actions { grid-column: span 2; }
+}
+@media (max-width: 620px) {
+  .app { width: min(100vw - 16px, 980px); padding-top: 12px; }
+  h1 { font-size: 22px; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .stat { padding: 8px; }
+  .filters { grid-template-columns: 1fr; padding: 10px; }
+  .filter-actions { grid-column: auto; }
+  .question-card { padding: 17px; }
+  .question { font-size: 17px; }
+  .q-head { align-items: flex-start; }
+  .jump-grid { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); }
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="topbar">
+    <div>
+      <h1>UML课后作业刷题</h1>
+      <div class="meta">共 97 题：选择题 66，判断题 31</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong id="statDone">0</strong><span>已做</span></div>
+      <div class="stat"><strong id="statCorrect">0</strong><span>正确</span></div>
+      <div class="stat"><strong id="statWrong">0</strong><span>错题本</span></div>
+    </div>
+  </section>
+
+  <section class="layout">
+    <aside class="panel filters">
+      <div class="field">
+        <label for="chapterFilter">章节</label>
+        <select id="chapterFilter"></select>
+      </div>
+      <div class="field">
+        <label>题型</label>
+        <div class="seg" id="typeFilter">
+          <button type="button" data-type="all" class="active">全部</button>
+          <button type="button" data-type="choice">选择</button>
+          <button type="button" data-type="tf">判断</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>状态</label>
+        <div class="seg" id="statusFilter">
+          <button type="button" data-status="all" class="active">全部</button>
+          <button type="button" data-status="unanswered">未做</button>
+          <button type="button" data-status="wrong">错题本</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="searchBox">搜索</label>
+        <input id="searchBox" type="search" placeholder="关键词">
+      </div>
+      <div class="filter-actions">
+        <button type="button" id="wrongBookBtn" class="mistake-entry">错题本 0</button>
+        <button type="button" id="randomBtn">随机</button>
+        <button type="button" id="clearBtn">清进度</button>
+      </div>
+    </aside>
+
+    <section>
+      <article class="panel question-card" id="questionCard"></article>
+      <article class="panel list">
+        <div class="list-head">
+          <span id="listTitle">题目列表</span>
+          <span id="listSummary"></span>
+        </div>
+        <div class="jump-grid" id="jumpGrid"></div>
+      </article>
+    </section>
+  </section>
+</main>
+
+<script>
+const QUIZ_DATA = {
+  "questions": [
+    {
+      "id": "用例图-1",
+      "chapter": "用例图",
+      "no": 1,
+      "type": "choice",
+      "question": "以下各项中，（）不是用例图适于表达的内容。",
+      "options": [
+        {
+          "key": "A",
+          "text": "参与者"
+        },
+        {
+          "key": "B",
+          "text": "事件流"
+        },
+        {
+          "key": "C",
+          "text": "用例关系"
+        },
+        {
+          "key": "D",
+          "text": "系统边界"
+        }
+      ],
+      "answer": "B",
+      "explanation": "事件流。用例图表达“谁使用系统、系统有哪些功能、边界和关系”，不表达详细步骤。事件流写在用例规约里。",
+      "sourceNo": 1,
+      "globalNo": 1
+    },
+    {
+      "id": "用例图-2",
+      "chapter": "用例图",
+      "no": 2,
+      "type": "choice",
+      "question": "下列关于用例图的描述，错误的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "用例图表示系统的行为"
+        },
+        {
+          "key": "B",
+          "text": "用例在用例图中使用椭圆表示"
+        },
+        {
+          "key": "C",
+          "text": "参与者在用例图中使用小人表示"
+        },
+        {
+          "key": "D",
+          "text": "一般使用从用例指向参与者的箭头表示启动关系"
+        }
+      ],
+      "answer": "D",
+      "explanation": "参与者启动用例，一般方向是“参与者 → 用例”，不是“用例 → 参与者”。",
+      "sourceNo": 2,
+      "globalNo": 2
+    },
+    {
+      "id": "用例图-3",
+      "chapter": "用例图",
+      "no": 3,
+      "type": "choice",
+      "question": "在进行某网上商店的用例图绘制时，（）是一个不合适的用例。",
+      "options": [
+        {
+          "key": "A",
+          "text": "打开页面"
+        },
+        {
+          "key": "B",
+          "text": "购买商品"
+        },
+        {
+          "key": "C",
+          "text": "管理订单"
+        },
+        {
+          "key": "D",
+          "text": "搜索商品"
+        }
+      ],
+      "answer": "A",
+      "explanation": "打开页面。用例应体现用户目标，如购买商品、搜索商品；“打开页面”只是界面操作，粒度太小。",
+      "sourceNo": 3,
+      "globalNo": 3
+    },
+    {
+      "id": "用例图-4",
+      "chapter": "用例图",
+      "no": 4,
+      "type": "choice",
+      "question": "下面不是用例图组成要素的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "用例"
+        },
+        {
+          "key": "B",
+          "text": "参与者"
+        },
+        {
+          "key": "C",
+          "text": "泳道"
+        },
+        {
+          "key": "D",
+          "text": "系统边界"
+        }
+      ],
+      "answer": "C",
+      "explanation": "泳道。用例图要素：参与者、用例、系统边界、关系。泳道属于活动图。",
+      "sourceNo": 4,
+      "globalNo": 4
+    },
+    {
+      "id": "用例图-5",
+      "chapter": "用例图",
+      "no": 5,
+      "type": "choice",
+      "question": "下列说法中，不正确的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "用例和参与者之间的对应关系是关联关系，它表示参与者使用了系统的用例"
+        },
+        {
+          "key": "B",
+          "text": "参与者指的是人，不能是子系统和时间等概念"
+        },
+        {
+          "key": "C",
+          "text": "特殊需求指的是一个用例的非功能需求和设计约束"
+        },
+        {
+          "key": "D",
+          "text": "在扩展关系中，基础用例提供了一个或多个插入点，扩展用例在这些插入点中提供了另外的行为"
+        }
+      ],
+      "answer": "B",
+      "explanation": "参与者不一定是人，也可以是外部系统、设备、时间等外部触发者。",
+      "sourceNo": 5,
+      "globalNo": 5
+    },
+    {
+      "id": "用例图-6",
+      "chapter": "用例图",
+      "no": 6,
+      "type": "choice",
+      "question": "下列UML关系中用例之间不会出现的一项是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "关联关系"
+        },
+        {
+          "key": "B",
+          "text": "泛化关系"
+        },
+        {
+          "key": "C",
+          "text": "包含关系"
+        },
+        {
+          "key": "D",
+          "text": "扩展关系"
+        }
+      ],
+      "answer": "A",
+      "explanation": "关联关系。用例之间常见关系：包含、扩展、泛化。关联关系主要用于参与者和用例之间。",
+      "sourceNo": 6,
+      "globalNo": 6
+    },
+    {
+      "id": "用例图-7",
+      "chapter": "用例图",
+      "no": 7,
+      "type": "choice",
+      "question": "包含关系是在（）关系的基础上通过添加构造型实现的。",
+      "options": [
+        {
+          "key": "A",
+          "text": "关联关系"
+        },
+        {
+          "key": "B",
+          "text": "泛化关系"
+        },
+        {
+          "key": "C",
+          "text": "依赖关系"
+        },
+        {
+          "key": "D",
+          "text": "扩展关系"
+        }
+      ],
+      "answer": "C",
+      "explanation": "依赖关系。包含关系 <<include>> 本质上是在依赖关系基础上加构造型。",
+      "sourceNo": 7,
+      "globalNo": 7
+    },
+    {
+      "id": "用例图-8",
+      "chapter": "用例图",
+      "no": 8,
+      "type": "choice",
+      "question": "下图中的实线空心箭头连线表示（ ）关系",
+      "options": [
+        {
+          "key": "A",
+          "text": "泛化"
+        },
+        {
+          "key": "B",
+          "text": "包含"
+        },
+        {
+          "key": "C",
+          "text": "扩展"
+        },
+        {
+          "key": "D",
+          "text": "实现"
+        }
+      ],
+      "answer": "A",
+      "explanation": "泛化。空心三角箭头表示泛化；如果是虚线 + 空心三角，才是实现关系。",
+      "sourceNo": 8,
+      "globalNo": 8
+    },
+    {
+      "id": "类图-1",
+      "chapter": "类图",
+      "no": 1,
+      "type": "choice",
+      "question": "类之间的关系不包括（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "依赖关系"
+        },
+        {
+          "key": "B",
+          "text": "泛化关系"
+        },
+        {
+          "key": "C",
+          "text": "实现关系"
+        },
+        {
+          "key": "D",
+          "text": "分解关系"
+        }
+      ],
+      "answer": "D",
+      "explanation": "分解关系\nA 依赖：类图六种关系之一。\nB 泛化：类图关系，表示继承。\nC 实现：类实现接口。\nD 分解：不是标准类之间关系。",
+      "sourceNo": 1,
+      "globalNo": 9
+    },
+    {
+      "id": "类图-2",
+      "chapter": "类图",
+      "no": 2,
+      "type": "choice",
+      "question": "当类的属性与操作添加了（ ）限定符后表示该属性或操作只对本类可见，不能被其他类访问。",
+      "options": [
+        {
+          "key": "A",
+          "text": "public"
+        },
+        {
+          "key": "B",
+          "text": "private"
+        },
+        {
+          "key": "C",
+          "text": "protected"
+        },
+        {
+          "key": "D",
+          "text": "package"
+        }
+      ],
+      "answer": "B",
+      "explanation": "private\nA public：任何类可访问。\nB private：只对本类可见。\nC protected：本类和子类可见。\nD package：同一包内可见。",
+      "sourceNo": 2,
+      "globalNo": 10
+    },
+    {
+      "id": "类图-3",
+      "chapter": "类图",
+      "no": 3,
+      "type": "choice",
+      "question": "下列对类和接口的描述不正确的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "当使用子类去替换一处父类时，设计良好的软件应当可以正确实现功能"
+        },
+        {
+          "key": "B",
+          "text": "接口的方法名必须是公开（public）的"
+        },
+        {
+          "key": "C",
+          "text": "一个类可以实现多个接口"
+        },
+        {
+          "key": "D",
+          "text": "当一个类拥有另外一个类的全部属性和方法的时候，它们之间是实现关系"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A 对：子类能替换父类，是良好继承/多态设计的要求。\nB 对：接口方法通常是公开服务。\nC 对：一个类可以实现多个接口。\nD 错：拥有另一个类全部属性和方法，更接近继承/泛化，不是实现；实现是“类实现接口”。",
+      "sourceNo": 3,
+      "globalNo": 11
+    },
+    {
+      "id": "类图-4",
+      "chapter": "类图",
+      "no": 4,
+      "type": "choice",
+      "question": "汽车（Car）由轮子、发动机、油箱、座椅、方向盘等组成，那么Car类和其他类（Wheel、Engin、Tank、Chair、SteeringWheel）之间的关系是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "聚集(aggregation)关系"
+        },
+        {
+          "key": "B",
+          "text": "组合(composition)关系"
+        },
+        {
+          "key": "C",
+          "text": "实现关系"
+        },
+        {
+          "key": "D",
+          "text": "依赖关系"
+        }
+      ],
+      "answer": "A",
+      "explanation": "聚集/聚合关系\nA 对：本题按“汽车由轮子、发动机等部件组成，但部件可拆卸、更换、独立存在”处理，所以是聚合。\nB 错：组合要求部分不能脱离整体独立存在，生命周期强绑定。\nC 错：实现是类和接口之间。\nD 错：依赖是临时调用、短期使用，不是整体-部分结构。\n这题你错在把“由……组成”直接等同组合；考试要看“部分能不能独立存在”。\n聚合：拆下来还能单独算一个东西。\n例：汽车-轮子、班级-学生。\n组合：拆下来就失去独立身份，生命周期强绑定。\n例：订单-订单明细、单车-定制车锁、房子-房间。",
+      "sourceNo": 4,
+      "globalNo": 12
+    },
+    {
+      "id": "类图-5",
+      "chapter": "类图",
+      "no": 5,
+      "type": "choice",
+      "question": "在下列选项中不属于类图的元素的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "类"
+        },
+        {
+          "key": "B",
+          "text": "用例"
+        },
+        {
+          "key": "C",
+          "text": "接口"
+        },
+        {
+          "key": "D",
+          "text": "关联类"
+        }
+      ],
+      "answer": "B",
+      "explanation": "用例\nA 类：类图核心元素。\nB 用例：属于用例图，不属于类图元素。\nC 接口：类图可以表示接口。\nD 关联类：类图元素，用来表达带属性的关联。",
+      "sourceNo": 5,
+      "globalNo": 13
+    },
+    {
+      "id": "类图-6",
+      "chapter": "类图",
+      "no": 6,
+      "type": "choice",
+      "question": "在下列选项中不属于类的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "实体类"
+        },
+        {
+          "key": "B",
+          "text": "主类"
+        },
+        {
+          "key": "C",
+          "text": "边界类"
+        },
+        {
+          "key": "D",
+          "text": "控制类"
+        }
+      ],
+      "answer": "B",
+      "explanation": "主类\nA 实体类：常见分析类。\nB 主类：不是常见类类型。\nC 边界类：常见分析类，负责系统与外部交互。\nD 控制类：常见分析类，负责业务控制流程。",
+      "sourceNo": 6,
+      "globalNo": 14
+    },
+    {
+      "id": "类图-7",
+      "chapter": "类图",
+      "no": 7,
+      "type": "tf",
+      "question": "类图主要通过系统中的类及类之间的关系来描述系统的动态结构。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "类图描述系统的静态结构，不是动态结构。动态行为通常看顺序图、活动图、状态图。",
+      "sourceNo": 7,
+      "globalNo": 15
+    },
+    {
+      "id": "类图-8",
+      "chapter": "类图",
+      "no": 8,
+      "type": "tf",
+      "question": "任何一个类都必须具有一定数量的属性与操作。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "类不一定必须同时有属性和操作；有些类可以暂时没有属性或没有操作，接口也不一定有属性。",
+      "sourceNo": 8,
+      "globalNo": 16
+    },
+    {
+      "id": "类图-9",
+      "chapter": "类图",
+      "no": 9,
+      "type": "tf",
+      "question": "接口与抽象类的概念是完全相同的。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "接口和抽象类不完全相同。接口主要定义服务/操作规范；抽象类可以有属性、已实现方法和抽象方法。",
+      "sourceNo": 9,
+      "globalNo": 17
+    },
+    {
+      "id": "类图-10",
+      "chapter": "类图",
+      "no": 10,
+      "type": "tf",
+      "question": "假设班级类（Class）与学生类（Student）之间建立了关联关系，并且约定一个班级至少拥有一个学生，每个学生只能属于一个班级，则关联关系的班级类一端的多重性应设为1..*。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "多重性看“对面的一个对象，对这一端有几个”。\n一个学生只能属于一个班级，所以班级端应是 1；一个班级至少有一个学生，所以学生端才是 1..*。",
+      "sourceNo": 10,
+      "globalNo": 18
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-1",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 1,
+      "type": "choice",
+      "question": "顺序图是由对象、生命线、激活和（ ）等构成的。",
+      "options": [
+        {
+          "key": "A",
+          "text": "消息"
+        },
+        {
+          "key": "B",
+          "text": "泳道"
+        },
+        {
+          "key": "C",
+          "text": "组件"
+        },
+        {
+          "key": "D",
+          "text": "线程"
+        }
+      ],
+      "answer": "A",
+      "explanation": "消息\n正确原因：顺序图由对象、生命线、激活/控制焦点、消息等构成。\nB错误：泳道属于活动图。\nC错误：组件属于构件图。\nD错误：线程不是顺序图基本元素。",
+      "sourceNo": 1,
+      "globalNo": 19
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-2",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 2,
+      "type": "choice",
+      "question": "在UML的顺序图中将交互关系表现成一幅二维图，其中纵向是（ ），横向是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "时间，对象"
+        },
+        {
+          "key": "B",
+          "text": "交互，消息"
+        },
+        {
+          "key": "C",
+          "text": "时间，消息"
+        },
+        {
+          "key": "D",
+          "text": "交互，泛化"
+        }
+      ],
+      "answer": "A",
+      "explanation": "时间，对象\n正确原因：顺序图纵向表示时间，从上到下表示消息发生顺序；横向排列对象。\nB错误：交互、消息不是顺序图二维坐标含义。\nC错误：横向不是消息，而是对象。\nD错误：泛化是类图/用例图中的关系，不是顺序图坐标。",
+      "sourceNo": 2,
+      "globalNo": 20
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-3",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 3,
+      "type": "choice",
+      "question": "下列关于顺序图的说法不正确的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "顺序图是对象之间传送消息时间顺序的可视化表示"
+        },
+        {
+          "key": "B",
+          "text": "顺序图比较详细地描述了用例表达的需求"
+        },
+        {
+          "key": "C",
+          "text": "顺序图的目的在于描述系统中各个对象按照时间顺序的交互"
+        },
+        {
+          "key": "D",
+          "text": "在顺序图中，消息表示一组在对象间传送的数据，不能代表调用"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A正确：顺序图表示对象之间消息传递的时间顺序。\nB正确：顺序图可以细化用例中的交互过程。\nC正确：顺序图目的就是描述对象按时间顺序交互。\nD错误：消息可以表示调用、请求、返回等，不只是数据传递。",
+      "sourceNo": 3,
+      "globalNo": 21
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-4",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 4,
+      "type": "choice",
+      "question": "下列关于生命线的说法不正确的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "生命线是一条垂直的虚线，用来表示顺序图中的对象在一段时间内存在"
+        },
+        {
+          "key": "B",
+          "text": "在顺序图中，每个对象的底部中心的位置都带有生命线"
+        },
+        {
+          "key": "C",
+          "text": "在顺序图中，生命线是一条时间线，从顺序图的顶部一直延伸到底部，所用时间取决于交互持续的时间，即生命线表现了对象存在的时段"
+        },
+        {
+          "key": "D",
+          "text": "顺序图中的所有对象在程序一开始运行的时候，其生命线都必须存在"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A正确：生命线是垂直虚线，表示对象存在时间。\nB正确：对象下方通常连接生命线。\nC正确：生命线体现对象存在的时段。\nD错误：对象可以一开始存在，也可以在交互过程中被创建，不一定程序一开始就存在。",
+      "sourceNo": 4,
+      "globalNo": 22
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-5",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 5,
+      "type": "choice",
+      "question": "对象生命线的激活阶段表示该时间段此对象正在（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "发送消息"
+        },
+        {
+          "key": "B",
+          "text": "接收消息"
+        },
+        {
+          "key": "C",
+          "text": "被占用"
+        },
+        {
+          "key": "D",
+          "text": "空闲"
+        }
+      ],
+      "answer": "C",
+      "explanation": "被占用\n正确原因：激活阶段/控制焦点表示对象正在执行操作或等待返回。\nA错误：发送消息只是可能行为。\nB错误：接收消息只是可能行为。\nD错误：空闲与激活含义相反。",
+      "sourceNo": 5,
+      "globalNo": 23
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-6",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 6,
+      "type": "choice",
+      "question": "顺序图中的消息是以（ ）顺序排列的。",
+      "options": [
+        {
+          "key": "A",
+          "text": "时间"
+        },
+        {
+          "key": "B",
+          "text": "调用"
+        },
+        {
+          "key": "C",
+          "text": "发送者"
+        },
+        {
+          "key": "D",
+          "text": "接收者"
+        }
+      ],
+      "answer": "A",
+      "explanation": "时间\n正确原因：顺序图中的消息按时间顺序从上到下排列。\nB错误：调用不是排列依据。\nC错误：发送者不是排列依据。\nD错误：接收者不是排列依据。",
+      "sourceNo": 6,
+      "globalNo": 24
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-7",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 7,
+      "type": "choice",
+      "question": "下面4种图中，（ ）可以描述一个用例中多个对象之间的相互协作关系以及协作过程中行为的次序关系。",
+      "options": [
+        {
+          "key": "A",
+          "text": "交互图"
+        },
+        {
+          "key": "B",
+          "text": "状态图"
+        },
+        {
+          "key": "C",
+          "text": "对象图"
+        },
+        {
+          "key": "D",
+          "text": "用例图"
+        }
+      ],
+      "answer": "A",
+      "explanation": "交互图\n正确原因：交互图包括顺序图和通信图，用来描述多个对象之间的协作和消息次序。\nB错误：状态图描述单个对象状态变化。\nC错误：对象图是某一时刻的静态快照。\nD错误：用例图描述参与者和系统功能关系，不描述对象间具体协作。",
+      "sourceNo": 7,
+      "globalNo": 25
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-8",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 8,
+      "type": "choice",
+      "question": "在顺序图中，异步消息与同步消息的主要区别是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "异步消息只能用于返回结果"
+        },
+        {
+          "key": "B",
+          "text": "异步消息的发送者不需要等待接收者的回复即可继续执行"
+        },
+        {
+          "key": "C",
+          "text": "异步消息只能在通信图中使用"
+        },
+        {
+          "key": "D",
+          "text": "异步消息不需要指定接收者"
+        }
+      ],
+      "answer": "B",
+      "explanation": "正确原因：异步消息的发送者发出消息后不需要等待接收者回复，可以继续执行。\nA错误：返回结果对应返回消息。\nC错误：异步消息可以用于顺序图。\nD错误：异步消息也必须有接收者。",
+      "sourceNo": 8,
+      "globalNo": 26
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-9",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 9,
+      "type": "choice",
+      "question": "在顺序图中，消息表达式[x>0] 2.1: result := calculate(price)的含义是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "第2步的第1个子步骤，无条件调用 calculate"
+        },
+        {
+          "key": "B",
+          "text": "当 x>0 时，执行第2.1步，调用 calculate 操作，参数为 price，返回值赋给 result"
+        },
+        {
+          "key": "C",
+          "text": "循环执行 2.1 步，共计算 x 次"
+        },
+        {
+          "key": "D",
+          "text": "第2步和第1步同时执行 calculate 操作"
+        }
+      ],
+      "answer": "B",
+      "explanation": "正确原因：[x>0] 是守卫条件，表示 x>0 时才执行；2.1 是消息编号；result := 表示返回值赋给 result；calculate(price) 是调用 calculate，参数是 price。\nA错误：忽略了守卫条件。\nC错误：循环不是这样表示，循环常用 * 或 loop。\nD错误：2.1 是嵌套编号，不表示并行。",
+      "sourceNo": 9,
+      "globalNo": 27
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-10",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 10,
+      "type": "choice",
+      "question": "以下消息表达式中，表示\"循环/迭代\"含义的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "[i<10] 3: process(data)"
+        },
+        {
+          "key": "B",
+          "text": "*[i:=1..n]: update(item)"
+        },
+        {
+          "key": "C",
+          "text": "2.1: result := find(key)"
+        },
+        {
+          "key": "D",
+          "text": "4: display(x, y)"
+        }
+      ],
+      "answer": "B",
+      "explanation": "正确原因：* 表示循环/迭代，*[i:=1..n]: update(item) 表示 i 从 1 到 n 循环执行 update。\nA错误：[i<10] 是条件守卫，不是循环。\nC错误：这是带返回值的普通消息。\nD错误：这是普通消息。",
+      "sourceNo": 10,
+      "globalNo": 28
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-11",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 11,
+      "type": "choice",
+      "question": "在顺序图中，下列哪个组合片段等价于编程中的if...else语句？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "loop"
+        },
+        {
+          "key": "B",
+          "text": "opt"
+        },
+        {
+          "key": "C",
+          "text": "alt"
+        },
+        {
+          "key": "D",
+          "text": "par"
+        }
+      ],
+      "answer": "C",
+      "explanation": "alt\n正确原因：alt 表示多分支选择，等价于 if...else。\nA错误：loop 表示循环。\nB错误：opt 表示只有 if 没有 else 的可选执行。\nD错误：par 表示并行。",
+      "sourceNo": 11,
+      "globalNo": 29
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-12",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 12,
+      "type": "choice",
+      "question": "关于组合片段 opt 和 alt 的区别，下列说法正确的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "opt 可以有多个分支，alt 只能有一个分支"
+        },
+        {
+          "key": "B",
+          "text": "opt 等价于 if（没有 else），alt 等价于 if...else"
+        },
+        {
+          "key": "C",
+          "text": "opt 用于循环，alt 用于条件判断"
+        },
+        {
+          "key": "D",
+          "text": "opt 和 alt 功能完全相同，只是名称不同"
+        }
+      ],
+      "answer": "B",
+      "explanation": "正确原因：opt 等价于 if，没有 else；alt 等价于 if...else，有多个互斥分支。\nA错误：说反了。\nC错误：循环对应 loop。\nD错误：opt 和 alt 功能不同。",
+      "sourceNo": 12,
+      "globalNo": 30
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-13",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 13,
+      "type": "choice",
+      "question": "关于顺序图和通信图，下列说法错误的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "顺序图和通信图在语义上是等价的，可以互相转换"
+        },
+        {
+          "key": "B",
+          "text": "顺序图强调消息传递的时间顺序"
+        },
+        {
+          "key": "C",
+          "text": "顺序图强调发送和接收消息的对象之间的组织关系"
+        },
+        {
+          "key": "D",
+          "text": "通信图中的消息必须标注编号"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A正确：顺序图和通信图语义上等价，可以互相转换。\nB正确：顺序图强调消息传递的时间顺序。\nC错误：强调对象之间组织关系的是通信图，不是顺序图。\nD正确：通信图没有纵向时间轴，所以消息必须编号。",
+      "sourceNo": 13,
+      "globalNo": 31
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-14",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 14,
+      "type": "choice",
+      "question": "某系统的用例描述中包含以下事件流：\"如果用户余额充足，系统扣款并发货；如果余额不足，系统提示用户充值。\"在顺序图中表达这一逻辑，应该使用的组合片段是（ ），该逻辑在通信图中（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "alt；可以直接表示"
+        },
+        {
+          "key": "B",
+          "text": "opt；可以直接表示"
+        },
+        {
+          "key": "C",
+          "text": "alt；无法直接表示"
+        },
+        {
+          "key": "D",
+          "text": "loop；无法直接表示"
+        }
+      ],
+      "answer": "C",
+      "explanation": "alt；无法直接表示\n正确原因：“余额充足则扣款发货，否则提示充值”是 if...else 逻辑，所以顺序图用 alt。通信图不支持 alt、loop、opt 这类组合片段，复杂条件分支无法直接表示。\nA错误：通信图不能直接表达这种组合片段。\nB错误：opt 是单分支可选，不是 if...else。\nD错误：loop 是循环，不是条件分支。",
+      "sourceNo": 14,
+      "globalNo": 32
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-15",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 15,
+      "type": "tf",
+      "question": "顺序图从时间顺序上显示了交互过程中信息的交换。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "explanation": "原因：顺序图从时间顺序上显示交互过程中信息的交换。",
+      "sourceNo": 15,
+      "globalNo": 33
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-16",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 16,
+      "type": "tf",
+      "question": "顺序图中的对象可以在交互开始时已经存在，也可以在交互过程中才被创建。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "explanation": "原因：顺序图中的对象可以在交互开始时已经存在，也可以在交互过程中才被创建。",
+      "sourceNo": 16,
+      "globalNo": 34
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-17",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 17,
+      "type": "tf",
+      "question": "在顺序图中，对象的生命线一定会贯穿整个交互过程。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "原因：对象生命线不一定贯穿整个交互过程。动态创建的对象可以中途出现，被销毁的对象可以提前结束。",
+      "sourceNo": 17,
+      "globalNo": 35
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-18",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 18,
+      "type": "tf",
+      "question": "每条消息一定关联着至少两个不同的对象，即消息的发送者和接收者。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "原因：消息不一定关联两个不同对象，因为存在自调用消息，即对象给自己发送消息。",
+      "sourceNo": 18,
+      "globalNo": 36
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-19",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 19,
+      "type": "tf",
+      "question": "通信图是表现对象协作关系的图，它展现了多个对象在协同工作达成共同目标的过程中互相通信的情况。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "explanation": "原因：通信图表现对象协作关系，展示多个对象为完成共同目标而互相通信的情况。",
+      "sourceNo": 19,
+      "globalNo": 37
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-20",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 20,
+      "type": "tf",
+      "question": "通信图的主要组成元素包括对象、链和消息。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "explanation": "原因：通信图主要元素包括对象、链和消息。通信图靠消息编号表示顺序。",
+      "sourceNo": 20,
+      "globalNo": 38
+    },
+    {
+      "id": "顺序图-通信图-都是交互图-21",
+      "chapter": "顺序图、通信图（都是交互图）",
+      "no": 21,
+      "type": "tf",
+      "question": "在顺序图中，对象的生命线一定会贯穿整个交互过程。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "原因：同第17题，对象生命线不一定贯穿整个交互过程。",
+      "sourceNo": 21,
+      "globalNo": 39
+    },
+    {
+      "id": "活动图-状态图-1",
+      "chapter": "活动图、状态图",
+      "no": 1,
+      "type": "choice",
+      "question": "在活动图中用于将判断节点产生的多个控制流合成并导出为一个控制流的元素是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "汇合"
+        },
+        {
+          "key": "B",
+          "text": "判断节点"
+        },
+        {
+          "key": "C",
+          "text": "合并节点"
+        },
+        {
+          "key": "D",
+          "text": "分叉节点"
+        }
+      ],
+      "answer": "C",
+      "explanation": "合并节点\n解析：合并节点用于把判断节点产生的多条分支路径重新合成一条控制流。\nA错误：汇合用于并发路径全部完成后再继续。\nB错误：判断节点用于根据条件分出不同路径。\nD错误：分叉节点用于把一条路径分成多条并发路径。",
+      "sourceNo": 1,
+      "globalNo": 40
+    },
+    {
+      "id": "活动图-状态图-2",
+      "chapter": "活动图、状态图",
+      "no": 2,
+      "type": "choice",
+      "question": "下面哪个UML视图是描述一个对象的生命周期的（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "协作图"
+        },
+        {
+          "key": "B",
+          "text": "顺序图"
+        },
+        {
+          "key": "C",
+          "text": "类图"
+        },
+        {
+          "key": "D",
+          "text": "状态图"
+        }
+      ],
+      "answer": "D",
+      "explanation": "状态图\n解析：状态图描述一个对象在生命周期中经历的状态及状态转换。\nA错误：协作图/通信图描述对象之间的协作通信。\nB错误：顺序图描述对象间消息的时间顺序。\nC错误：类图描述静态结构。",
+      "sourceNo": 2,
+      "globalNo": 41
+    },
+    {
+      "id": "活动图-状态图-3",
+      "chapter": "活动图、状态图",
+      "no": 3,
+      "type": "choice",
+      "question": "某共享单车APP中，一辆单车对象可能处于以下状态：空闲、已预约、使用中、待维修、维修中。在“使用中”状态下，系统持续进行GPS定位和计费。当用户点击“还车”按钮时，系统执行“结算费用”操作，单车转为“空闲”状态。以下对该场景的UML状态图建模描述，正确的是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "“结算费用”是“使用中”状态的 do/ 活动"
+        },
+        {
+          "key": "B",
+          "text": "“GPS定位和计费”是“使用中”状态的 do/ 活动"
+        },
+        {
+          "key": "C",
+          "text": "“GPS定位和计费”是转换上的动作（Action）"
+        },
+        {
+          "key": "D",
+          "text": "“点击还车”是“使用中”状态的 entry/ 动作"
+        }
+      ],
+      "answer": "B",
+      "explanation": "“GPS定位和计费”是“使用中”状态的 do/ 活动\n解析：“持续进行”说明它是在状态中持续执行的活动，应写在 do/ 后。\nA错误：结算费用是点击还车后转移时执行的动作，不是持续活动。\nC错误：GPS定位和计费是持续行为，不是转换箭头上的瞬时动作。\nD错误：点击还车是触发转换的事件，不是进入状态时的 entry 动作。",
+      "sourceNo": 3,
+      "globalNo": 42
+    },
+    {
+      "id": "活动图-状态图-4",
+      "chapter": "活动图、状态图",
+      "no": 4,
+      "type": "choice",
+      "question": "某高校正在开发“智能选课系统”。在选课流程中，学生提交选课申请后，系统需要同时检查三个条件：课程容量是否已满、是否满足先修课要求、是否与已选课程时间冲突。三项检查全部通过后才能确认选课成功。在活动图中，应该使用的建模元素是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "一个分叉（粗横线）+ 一个汇合（粗横线）"
+        },
+        {
+          "key": "B",
+          "text": "一个分叉（粗横线）+ 三个合并（菱形）"
+        },
+        {
+          "key": "C",
+          "text": "三个分支（菱形）+ 一个汇合（粗横线）"
+        },
+        {
+          "key": "D",
+          "text": "三个分支（菱形）+ 三个合并（菱形）"
+        }
+      ],
+      "answer": "A",
+      "explanation": "一个分叉（粗横线）+ 一个汇合（粗横线）\n解析：“同时检查”表示并发，用分叉；“全部通过后”表示等待并发路径全部完成，用汇合。\nB错误：合并节点用于条件分支回收，不用于等待并发。\nC错误：分支菱形表示多选一，不表示同时做。\nD错误：三个分支和三个合并都不符合“同时检查”。",
+      "sourceNo": 4,
+      "globalNo": 43
+    },
+    {
+      "id": "活动图-状态图-5",
+      "chapter": "活动图、状态图",
+      "no": 5,
+      "type": "choice",
+      "question": "某电商平台的“商品退货流程”涉及以下角色：顾客发起退货申请，客服审核申请，仓库接收退货商品并检验，财务完成退款。使用活动图建模时，最合理的做法是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "使用4个泳道（顾客/客服/仓库/财务），每个活动放入对应泳道"
+        },
+        {
+          "key": "B",
+          "text": "使用2个泳道（平台/顾客），将客服、仓库、财务合并为“平台”"
+        },
+        {
+          "key": "C",
+          "text": "不使用泳道，将所有活动顺序排列"
+        },
+        {
+          "key": "D",
+          "text": "使用泳道，并将“审核申请”同时放入客服和仓库两个泳道"
+        }
+      ],
+      "answer": "A",
+      "explanation": "使用4个泳道（顾客/客服/仓库/财务），每个活动放入对应泳道\n解析：泳道表示职责归属。题目有4个明确角色，用4个泳道最清楚。\nB错误：合并为“平台”会丢失客服、仓库、财务的职责分工。\nC错误：不使用泳道会看不出谁负责哪一步。\nD错误：一个活动只能属于一个泳道，不能同时放入两个泳道。",
+      "sourceNo": 5,
+      "globalNo": 44
+    },
+    {
+      "id": "活动图-状态图-6",
+      "chapter": "活动图、状态图",
+      "no": 6,
+      "type": "choice",
+      "question": "在活动图中用于连接动作或节点，表示活动进行方向的元素是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "动作"
+        },
+        {
+          "key": "B",
+          "text": "对象流"
+        },
+        {
+          "key": "C",
+          "text": "控制流"
+        },
+        {
+          "key": "D",
+          "text": "汇合"
+        }
+      ],
+      "answer": "C",
+      "explanation": "控制流\n解析：控制流用于连接动作或节点，表示活动执行方向。\nA错误：动作是具体任务，不是连接线。\nB错误：对象流表示对象或数据的流动。\nD错误：汇合用于并发路径同步。",
+      "sourceNo": 6,
+      "globalNo": 45
+    },
+    {
+      "id": "活动图-状态图-7",
+      "chapter": "活动图、状态图",
+      "no": 7,
+      "type": "choice",
+      "question": "活动图中可能出现的终止标记的数量是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "0到多个"
+        },
+        {
+          "key": "B",
+          "text": "0或1个"
+        },
+        {
+          "key": "C",
+          "text": "1个"
+        },
+        {
+          "key": "D",
+          "text": "0个"
+        }
+      ],
+      "answer": "A",
+      "explanation": "0到多个\n解析：活动图中终止标记可以没有，也可以有多个。\nB错误：不是只能0或1个。\nC错误：不是必须只有1个。\nD错误：也可以出现终止标记。",
+      "sourceNo": 7,
+      "globalNo": 46
+    },
+    {
+      "id": "活动图-状态图-8",
+      "chapter": "活动图、状态图",
+      "no": 8,
+      "type": "choice",
+      "question": "以下哪一项信息不容易在活动图中表达？（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "动作执行顺序"
+        },
+        {
+          "key": "B",
+          "text": "执行者之间的交互"
+        },
+        {
+          "key": "C",
+          "text": "动作的执行者"
+        },
+        {
+          "key": "D",
+          "text": "活动进行的逻辑结构"
+        }
+      ],
+      "answer": "B",
+      "explanation": "执行者之间的交互\n解析：活动图擅长表达流程、顺序、逻辑结构和职责归属，但不擅长表达执行者之间的消息交互。\n“对象/执行者之间的消息交互”，更适合顺序图或通信图。\nA正确：动作执行顺序可以通过控制流表达。\nC正确：动作执行者可以通过泳道表达。\nD正确：活动进行的逻辑结构可以通过判断、分叉、合并、汇合表达。",
+      "sourceNo": 8,
+      "globalNo": 47
+    },
+    {
+      "id": "活动图-状态图-9",
+      "chapter": "活动图、状态图",
+      "no": 9,
+      "type": "choice",
+      "question": "某社交平台的“用户账号”对象有以下属性。从状态建模的适用性角度看，最适合用状态图建模的属性是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "账号状态（status）——正常/冻结/封禁/注销"
+        },
+        {
+          "key": "B",
+          "text": "用户昵称（nickname）——任意字符串"
+        },
+        {
+          "key": "C",
+          "text": "账号余额（balance）——任意数值"
+        },
+        {
+          "key": "D",
+          "text": "注册日期（registerDate）——日期值"
+        }
+      ],
+      "answer": "A",
+      "explanation": "账号状态（status）——正常/冻结/封禁/注销\n解析：状态图适合建模有限状态及状态之间的转换。账号状态取值有限，且有明确转换规则。\nB错误：用户昵称是任意字符串，不适合作为状态图状态。\nC错误：账号余额是任意数值，不适合作为状态图状态。\nD错误：注册日期是日期值，不是状态变化过程。",
+      "sourceNo": 9,
+      "globalNo": 48
+    },
+    {
+      "id": "活动图-状态图-10",
+      "chapter": "活动图、状态图",
+      "no": 10,
+      "type": "choice",
+      "question": "下列建模需求中，适合使用活动图来完成的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对数据库模式建模"
+        },
+        {
+          "key": "B",
+          "text": "对体系结构建模"
+        },
+        {
+          "key": "C",
+          "text": "对业务流程建模"
+        },
+        {
+          "key": "D",
+          "text": "对消息流程建模"
+        }
+      ],
+      "answer": "C",
+      "explanation": "对业务流程建模\n解析：活动图主要用于描述业务流程、工作流、活动执行顺序。\nA错误：数据库模式更适合用类图或数据库模型表达。\nB错误：体系结构更适合用构件图、部署图等表达。\nD错误：消息流程更适合用顺序图或通信图表达。",
+      "sourceNo": 10,
+      "globalNo": 49
+    },
+    {
+      "id": "活动图-状态图-11",
+      "chapter": "活动图、状态图",
+      "no": 11,
+      "type": "choice",
+      "question": "活动图中，以下活动命名符合规范的是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "用户信息"
+        },
+        {
+          "key": "B",
+          "text": "订单状态"
+        },
+        {
+          "key": "C",
+          "text": "验证用户身份"
+        },
+        {
+          "key": "D",
+          "text": "数据库查询结果"
+        }
+      ],
+      "answer": "C",
+      "explanation": "验证用户身份\n解析：活动命名应使用“动词+宾语”，表示一个具体动作。\nA错误：用户信息是名词短语。\nB错误：订单状态是名词短语。\nD错误：数据库查询结果是名词短语。",
+      "sourceNo": 11,
+      "globalNo": 50
+    },
+    {
+      "id": "活动图-状态图-12",
+      "chapter": "活动图、状态图",
+      "no": 12,
+      "type": "choice",
+      "question": "某外卖平台的订单状态图中，订单处于“配送中”状态时有以下行为：进入时发送配送通知（entry）、持续更新骑手位置（do）、离开时发送送达提醒（exit）。如果用户在“配送中”状态下点击“催单”按钮，系统通知骑手加速但订单状态不变。“催单→通知骑手加速”在状态图中属于（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "内部转换（internal transition）"
+        },
+        {
+          "key": "B",
+          "text": "进入动作（entry action）"
+        },
+        {
+          "key": "C",
+          "text": "退出动作（exit action）"
+        },
+        {
+          "key": "D",
+          "text": "外部转换"
+        }
+      ],
+      "answer": "A",
+      "explanation": "内部转换（internal transition）\n解析：点击催单后执行“通知骑手加速”，但订单仍处于“配送中”，没有离开当前状态，所以是内部转换。\nB错误：entry 是进入状态时自动执行。\nC错误：exit 是离开状态时自动执行。\nD错误：外部转换会离开当前状态并进入另一个状态。",
+      "sourceNo": 12,
+      "globalNo": 51
+    },
+    {
+      "id": "活动图-状态图-13",
+      "chapter": "活动图、状态图",
+      "no": 13,
+      "type": "choice",
+      "question": "以下说法错误的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "活动图比UML状态图更加适合去描述一个流程"
+        },
+        {
+          "key": "B",
+          "text": "判断节点的出口条件必须保证不互相重复，并且不缺少情况"
+        },
+        {
+          "key": "C",
+          "text": "活动图中的开始标记一般只有一个，而终止标记可能有多个"
+        },
+        {
+          "key": "D",
+          "text": "在活动图中没有表现出并发的，在实际实现的时候一定不涉及并发问题"
+        }
+      ],
+      "answer": "D",
+      "explanation": "在活动图中没有表现出并发的，在实际实现的时候一定不涉及并发问题\n解析：活动图没有画出并发，不代表实现中一定没有并发。“一定”说法过于绝对。\nA正确：活动图更适合描述流程。\nB正确：判断节点的出口条件应互斥且完备。\nC正确：活动图开始标记一般只有一个，终止标记可以有多个。",
+      "sourceNo": 13,
+      "globalNo": 52
+    },
+    {
+      "id": "活动图-状态图-14",
+      "chapter": "活动图、状态图",
+      "no": 14,
+      "type": "choice",
+      "question": "活动图中，用于表示“根据条件选择不同路径”的符号是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "粗横线（同步杆）"
+        },
+        {
+          "key": "B",
+          "text": "菱形"
+        },
+        {
+          "key": "C",
+          "text": "圆角矩形"
+        },
+        {
+          "key": "D",
+          "text": "带箭头的虚线"
+        }
+      ],
+      "answer": "B",
+      "explanation": "菱形\n解析：菱形表示判断/分支，用于根据条件选择不同路径。\nA错误：粗横线用于分叉和汇合，表示并发。\nC错误：圆角矩形表示活动节点。\nD错误：带箭头的虚线不是条件分支符号。",
+      "sourceNo": 14,
+      "globalNo": 53
+    },
+    {
+      "id": "活动图-状态图-15",
+      "chapter": "活动图、状态图",
+      "no": 15,
+      "type": "choice",
+      "question": "在活动图中包含并发含义的元素主要指的是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "泳道"
+        },
+        {
+          "key": "B",
+          "text": "判断节点"
+        },
+        {
+          "key": "C",
+          "text": "控制流"
+        },
+        {
+          "key": "D",
+          "text": "分叉节点"
+        }
+      ],
+      "answer": "D",
+      "explanation": "分叉节点\n解析：分叉节点表示一条控制流分成多条并发路径，包含并发含义。\nA错误：泳道表示职责归属。\nB错误：判断节点表示条件选择。\nC错误：控制流表示活动方向。",
+      "sourceNo": 15,
+      "globalNo": 54
+    },
+    {
+      "id": "活动图-状态图-16",
+      "chapter": "活动图、状态图",
+      "no": 16,
+      "type": "choice",
+      "question": "某在线教育平台的“课程订单”对象具有以下状态：待支付、已支付、学习中、已完成、已退款、已过期。其中“待支付状态下超过24小时未支付则自动取消”这一业务规则，在状态图中应使用的事件类型是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "变化事件（Change Event）"
+        },
+        {
+          "key": "B",
+          "text": "信号事件（Signal Event）"
+        },
+        {
+          "key": "C",
+          "text": "调用事件（Call Event）"
+        },
+        {
+          "key": "D",
+          "text": "时间事件（Time Event）"
+        }
+      ],
+      "answer": "D",
+      "explanation": "时间事件（Time Event）\n解析：“超过24小时”是经过指定时间后触发，属于时间事件，常用 after(24小时) 表示。\nA错误：变化事件是 when(条件)，表示某个布尔条件变为真。\nB错误：信号事件是接收异步信号。\nC错误：调用事件是接收到操作调用。",
+      "sourceNo": 16,
+      "globalNo": 55
+    },
+    {
+      "id": "活动图-状态图-17",
+      "chapter": "活动图、状态图",
+      "no": 17,
+      "type": "choice",
+      "question": "以下关于事件、动作和活动三个概念的区分，正确的是（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "事件、动作和活动都写在转换箭头上方"
+        },
+        {
+          "key": "B",
+          "text": "活动写在状态框内 do/ 后面，是持续执行的非原子操作"
+        },
+        {
+          "key": "C",
+          "text": "动作是持续执行的操作，可以被中断"
+        },
+        {
+          "key": "D",
+          "text": "事件是瞬间完成的原子操作，不可被中断"
+        }
+      ],
+      "answer": "B",
+      "explanation": "活动写在状态框内 do/ 后面，是持续执行的非原子操作\n解析：do/ 活动是在状态中持续执行的行为，可以持续一段时间。\nA错误：活动不写在转换箭头上，而写在状态框内 do/ 后。\nC错误：动作是瞬时原子操作，不是持续执行。\nD错误：事件是触发因素，不是瞬间完成的原子操作；动作才是原子操作。",
+      "sourceNo": 17,
+      "globalNo": 56
+    },
+    {
+      "id": "活动图-状态图-18",
+      "chapter": "活动图、状态图",
+      "no": 18,
+      "type": "choice",
+      "question": "在活动图中用于对元素按照负责对象分组的元素是（）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "分叉节点"
+        },
+        {
+          "key": "B",
+          "text": "泳道"
+        },
+        {
+          "key": "C",
+          "text": "判断节点"
+        },
+        {
+          "key": "D",
+          "text": "控制流"
+        }
+      ],
+      "answer": "B",
+      "explanation": "泳道\n解析：泳道用于按照负责对象或角色对活动进行分组，表示“谁负责哪一步”。\nA错误：分叉节点表示并发。\nC错误：判断节点表示条件分支。\nD错误：控制流表示活动方向。",
+      "sourceNo": 18,
+      "globalNo": 57
+    },
+    {
+      "id": "活动图-状态图-19",
+      "chapter": "活动图、状态图",
+      "no": 19,
+      "type": "tf",
+      "question": "在活动图中，一个活动节点可以同时放在两个泳道中，表示该活动由两个角色共同完成。（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "解析：一个活动只能属于一个泳道。如果两个角色共同完成，应拆成两个更细的活动，分别放入对应泳道。",
+      "sourceNo": 19,
+      "globalNo": 58
+    },
+    {
+      "id": "活动图-状态图-20",
+      "chapter": "活动图、状态图",
+      "no": 20,
+      "type": "tf",
+      "question": "一个状态机图中只能有一个初态。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "解析：“只能有一个初态”说法过于绝对。复合状态或不同区域内部也可以有自己的初始状态。",
+      "sourceNo": 20,
+      "globalNo": 59
+    },
+    {
+      "id": "活动图-状态图-21",
+      "chapter": "活动图、状态图",
+      "no": 21,
+      "type": "tf",
+      "question": "活动图适合描述“用户下单到收货的完整流程”，状态图适合描述“一个订单从创建到完成的状态变化”。（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "explanation": "解析：活动图描述业务流程怎么走；状态图描述一个对象从创建到完成经历哪些状态变化。",
+      "sourceNo": 21,
+      "globalNo": 60
+    },
+    {
+      "id": "活动图-状态图-22",
+      "chapter": "活动图、状态图",
+      "no": 22,
+      "type": "tf",
+      "question": "时间事件用 when(条件) 表示，变化事件用 after(时长) 表示。（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "解析：说反了。时间事件用 after(时长) 表示；变化事件用 when(条件) 表示。",
+      "sourceNo": 22,
+      "globalNo": 61
+    },
+    {
+      "id": "活动图-状态图-23",
+      "chapter": "活动图、状态图",
+      "no": 23,
+      "type": "tf",
+      "question": "在状态图中，如果一个对象收到某个事件后执行了动作但没有离开当前状态，这叫做“内部转换”。（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "explanation": "解析：对象收到事件后执行动作，但不离开当前状态，这就是内部转换。",
+      "sourceNo": 23,
+      "globalNo": 62
+    },
+    {
+      "id": "活动图-状态图-24",
+      "chapter": "活动图、状态图",
+      "no": 24,
+      "type": "tf",
+      "question": "状态图描述的是一个业务流程中所有参与角色的行为。（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "解析：状态图描述单个对象生命周期中的状态变化，不描述一个业务流程中所有参与角色的行为。多角色业务流程更适合用活动图。",
+      "sourceNo": 24,
+      "globalNo": 63
+    },
+    {
+      "id": "活动图-状态图-25",
+      "chapter": "活动图、状态图",
+      "no": 25,
+      "type": "tf",
+      "question": "活动图中的分支（Decision）要求所有守卫条件必须互斥且完备。（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "explanation": "解析：分支的守卫条件必须互斥且完备。互斥表示不能同时满足，完备表示不能遗漏情况。",
+      "sourceNo": 25,
+      "globalNo": 64
+    },
+    {
+      "id": "活动图-状态图-26",
+      "chapter": "活动图、状态图",
+      "no": 26,
+      "type": "tf",
+      "question": "在活动图中，合并（Merge）节点处需要等待所有入边路径都到达后才能继续执行。（）",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "解析：合并节点不等待所有入边，只要某一条分支到达就继续。等待所有并发路径完成的是汇合节点。",
+      "sourceNo": 26,
+      "globalNo": 65
+    },
+    {
+      "id": "预测试-1",
+      "chapter": "预测试",
+      "no": 1,
+      "type": "choice",
+      "question": "在软件模型中，用于描述软件“向用户所能够提供的外在特性（如目标、功能）”的模型是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "业务模型"
+        },
+        {
+          "key": "B",
+          "text": "需求模型"
+        },
+        {
+          "key": "C",
+          "text": "逻辑模型"
+        },
+        {
+          "key": "D",
+          "text": "设计模型"
+        }
+      ],
+      "answer": "B",
+      "explanation": "需求模型\n解析：需求模型描述软件面向用户提供的目标、功能和外在服务。\nA错误：业务模型偏业务过程和业务组织。\nC错误：逻辑模型偏系统内部逻辑结构。\nD错误：设计模型偏实现方案和技术设计。",
+      "sourceNo": 1,
+      "globalNo": 66
+    },
+    {
+      "id": "预测试-2",
+      "chapter": "预测试",
+      "no": 2,
+      "type": "choice",
+      "question": "在面向对象方法中，把对象的属性和操作结合成一个独立的系统单位，并隐藏其内部细节的过程称为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "抽象"
+        },
+        {
+          "key": "B",
+          "text": "封装"
+        },
+        {
+          "key": "C",
+          "text": "继承"
+        },
+        {
+          "key": "D",
+          "text": "多态"
+        }
+      ],
+      "answer": "B",
+      "explanation": "封装\n解析：封装就是把对象的属性和操作放在一起，并隐藏内部实现细节。\nA错误：抽象是提取共同本质特征。\nC错误：继承是子类复用父类特征。\nD错误：多态是同一操作在不同对象上表现不同。",
+      "sourceNo": 2,
+      "globalNo": 67
+    },
+    {
+      "id": "预测试-3",
+      "chapter": "预测试",
+      "no": 3,
+      "type": "choice",
+      "question": "关于UML的描述，以下哪项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "UML是一种面向对象的高级编程语言，可以直接编译执行"
+        },
+        {
+          "key": "B",
+          "text": "UML是一种图形化的建模语言，与具体编程语言无关"
+        },
+        {
+          "key": "C",
+          "text": "UML只能用于描述软件系统的静态结构，无法描述动态行为"
+        },
+        {
+          "key": "D",
+          "text": "UML是由微软公司开发并维护的私有标准"
+        }
+      ],
+      "answer": "B",
+      "explanation": "UML是一种图形化的建模语言，与具体编程语言无关\n解析：UML是统一建模语言，用图形方式表达系统模型，不依赖具体编程语言。\nA错误：UML不是编程语言，不能编译执行。\nC错误：UML既能描述静态结构，也能描述动态行为。\nD错误：UML不是微软私有标准。",
+      "sourceNo": 3,
+      "globalNo": 68
+    },
+    {
+      "id": "预测试-4",
+      "chapter": "预测试",
+      "no": 4,
+      "type": "choice",
+      "question": "【支付模块】在处理订单时需要临时调用【短信通知接口】，这两者之间的关系最适合用哪种UML关系表示？",
+      "options": [
+        {
+          "key": "A",
+          "text": "关联关系（Association）"
+        },
+        {
+          "key": "B",
+          "text": "泛化关系（Generalization）"
+        },
+        {
+          "key": "C",
+          "text": "依赖关系（Dependency）"
+        },
+        {
+          "key": "D",
+          "text": "实现关系（Realization）"
+        }
+      ],
+      "answer": "C",
+      "explanation": "依赖关系（Dependency）\n解析：“临时调用”“处理时用到”“短期使用”是依赖关系。\nA错误：关联是长期结构联系。\nB错误：泛化是继承关系。\nD错误：实现是类实现接口。",
+      "sourceNo": 4,
+      "globalNo": 69
+    },
+    {
+      "id": "预测试-5",
+      "chapter": "预测试",
+      "no": 5,
+      "type": "choice",
+      "question": "在UML类图中，属性前的符号 # 表示该属性的可见性为？",
+      "options": [
+        {
+          "key": "A",
+          "text": "public，任何类均可访问"
+        },
+        {
+          "key": "B",
+          "text": "private，只有本类可以访问"
+        },
+        {
+          "key": "C",
+          "text": "protected，本类及其子类可以访问"
+        },
+        {
+          "key": "D",
+          "text": "package，同一包内的类可以访问"
+        }
+      ],
+      "answer": "C",
+      "explanation": "protected，本类及其子类可以访问\n解析：# 表示 protected。\nA错误：public 对应 +。\nB错误：private 对应 -。\nD错误：package 对应 ~。",
+      "sourceNo": 5,
+      "globalNo": 70
+    },
+    {
+      "id": "预测试-6",
+      "chapter": "预测试",
+      "no": 6,
+      "type": "choice",
+      "question": "某开发团队需要向运维工程师展示系统部署在哪些服务器上、各服务器之间如何连接。他们最应该提供哪种UML图？",
+      "options": [
+        {
+          "key": "A",
+          "text": "构件图（Component Diagram）"
+        },
+        {
+          "key": "B",
+          "text": "部署图（Deployment Diagram）"
+        },
+        {
+          "key": "C",
+          "text": "活动图（Activity Diagram）"
+        },
+        {
+          "key": "D",
+          "text": "顺序图（Sequence Diagram）"
+        }
+      ],
+      "answer": "B",
+      "explanation": "部署图（Deployment Diagram）\n解析：服务器、节点、物理连接、部署位置，对应部署图。\nA错误：构件图描述软件模块和接口依赖。\nC错误：活动图描述业务流程。\nD错误：顺序图描述对象消息交互。",
+      "sourceNo": 6,
+      "globalNo": 71
+    },
+    {
+      "id": "预测试-7",
+      "chapter": "预测试",
+      "no": 7,
+      "type": "choice",
+      "question": "关于UML中顺序图和协作图的关系，以下描述最准确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "顺序图描述静态结构，协作图描述动态行为，两者互补"
+        },
+        {
+          "key": "B",
+          "text": "两者都属于交互图，描述信息完全等价，可以互相转化"
+        },
+        {
+          "key": "C",
+          "text": "顺序图强调对象间的组织结构，协作图强调消息的时间顺序"
+        },
+        {
+          "key": "D",
+          "text": "顺序图用于需求阶段，协作图用于设计阶段，适用阶段不同"
+        }
+      ],
+      "answer": "B",
+      "explanation": "两者都属于交互图，描述信息完全等价，可以互相转化\n解析：顺序图和协作图/通信图都属于交互图，语义上可以表达同一类交互信息。\nA错误：两者都描述动态交互，不是静态结构。\nC错误：说反了，顺序图强调时间顺序，通信图强调对象组织关系。\nD错误：两者不是按需求阶段和设计阶段区分。",
+      "sourceNo": 7,
+      "globalNo": 72
+    },
+    {
+      "id": "预测试-8",
+      "chapter": "预测试",
+      "no": 8,
+      "type": "choice",
+      "question": "以下哪个场景应该使用包含关系（Include）而非扩展关系（Extend）？",
+      "options": [
+        {
+          "key": "A",
+          "text": "用户下订单时，如果有优惠券可以使用"
+        },
+        {
+          "key": "B",
+          "text": "用户登录系统时，必须验证用户名和密码"
+        },
+        {
+          "key": "C",
+          "text": "用户浏览商品时，可以添加到收藏夹"
+        },
+        {
+          "key": "D",
+          "text": "用户支付订单时，可以选择货到付款"
+        }
+      ],
+      "answer": "B",
+      "explanation": "用户登录系统时，必须验证用户名和密码\n解析：include 表示每次都必须执行的公共子功能，“必须验证”是关键词。\nA错误：优惠券是可选，更像 extend。\nC错误：添加收藏夹是可选行为，更像 extend。\nD错误：选择货到付款是可选行为，不是 include。",
+      "sourceNo": 8,
+      "globalNo": 73
+    },
+    {
+      "id": "预测试-9",
+      "chapter": "预测试",
+      "no": 9,
+      "type": "choice",
+      "question": "在用例图中，关于系统边界的说法，错误的是（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统边界用矩形框表示"
+        },
+        {
+          "key": "B",
+          "text": "参与者应该在系统边界外"
+        },
+        {
+          "key": "C",
+          "text": "用例应该在系统边界内"
+        },
+        {
+          "key": "D",
+          "text": "系统边界是必须绘制的元素"
+        }
+      ],
+      "answer": "D",
+      "explanation": "系统边界是必须绘制的元素\n解析：系统边界建议画，考试画图也最好画，但理论上不是绝对必须。\nA正确：系统边界用矩形框表示。\nB正确：参与者通常在系统边界外。\nC正确：用例通常在系统边界内。",
+      "sourceNo": 9,
+      "globalNo": 74
+    },
+    {
+      "id": "预测试-10",
+      "chapter": "预测试",
+      "no": 10,
+      "type": "choice",
+      "question": "用例描述的8要素中，不包括（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "用例名称"
+        },
+        {
+          "key": "B",
+          "text": "参与者"
+        },
+        {
+          "key": "C",
+          "text": "系统架构"
+        },
+        {
+          "key": "D",
+          "text": "后置条件"
+        }
+      ],
+      "answer": "C",
+      "explanation": "系统架构\n解析：用例描述关注用例名称、参与者、前置条件、后置条件、基本事件流、扩展事件流等，不写系统架构。\nA正确：用例名称属于用例描述。\nB正确：参与者属于用例描述。\nD正确：后置条件属于用例描述。",
+      "sourceNo": 10,
+      "globalNo": 75
+    },
+    {
+      "id": "预测试-11",
+      "chapter": "预测试",
+      "no": 11,
+      "type": "choice",
+      "question": "在在线选课系统中，学生（Student）与课程（Course）是多对多关系。在UML类图中，正确的处理方式是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接用一条关联线连接Student和Course，标注 * : *"
+        },
+        {
+          "key": "B",
+          "text": "引入EnrollmentRecord（选课记录）类，将多对多拆分为两个一对多"
+        },
+        {
+          "key": "C",
+          "text": "用组合关系连接Student和Course"
+        },
+        {
+          "key": "D",
+          "text": "用依赖关系连接Student和Course"
+        }
+      ],
+      "answer": "B",
+      "explanation": "引入EnrollmentRecord（选课记录）类，将多对多拆分为两个一对多\n解析：学生和课程是多对多，且选课关系通常有成绩、选课时间等附加信息，应引入关联类/中间类。\nA错误：直接多对多不利于表达关系本身的属性。\nC错误：学生和课程不是整体-部分的组合关系。\nD错误：依赖是临时使用，不适合表达选课关系。",
+      "sourceNo": 11,
+      "globalNo": 76
+    },
+    {
+      "id": "预测试-12",
+      "chapter": "预测试",
+      "no": 12,
+      "type": "choice",
+      "question": "在顺序图中，消息表达式 [x>0] 2.1: result := calculate(price) 的含义是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "第2步的第1个子步骤，无条件调用 calculate"
+        },
+        {
+          "key": "B",
+          "text": "当 x>0 时，执行第2.1步，调用 calculate 操作，参数为 price，返回值赋给 result"
+        },
+        {
+          "key": "C",
+          "text": "循环执行 2.1 步，共计算 x 次"
+        },
+        {
+          "key": "D",
+          "text": "第2步和第1步同时执行 calculate 操作"
+        }
+      ],
+      "answer": "B",
+      "explanation": "解析：[x>0] 是守卫条件；2.1 是消息编号；result := 表示返回值赋给 result；calculate(price) 是调用 calculate，参数是 price。\nA错误：忽略了守卫条件。\nC错误：循环不是这样表示。\nD错误：2.1 是嵌套编号，不表示并行。",
+      "sourceNo": 12,
+      "globalNo": 77
+    },
+    {
+      "id": "预测试-13",
+      "chapter": "预测试",
+      "no": 13,
+      "type": "choice",
+      "question": "在顺序图中，下列哪个组合片段等价于编程中的 if...else 语句？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "loop"
+        },
+        {
+          "key": "B",
+          "text": "opt"
+        },
+        {
+          "key": "C",
+          "text": "alt"
+        },
+        {
+          "key": "D",
+          "text": "par"
+        }
+      ],
+      "answer": "C",
+      "explanation": "alt\n解析：alt 表示多分支选择，等价于 if...else。\nA错误：loop 表示循环。\nB错误：opt 表示只有 if 没有 else 的可选执行。\nD错误：par 表示并行。",
+      "sourceNo": 13,
+      "globalNo": 78
+    },
+    {
+      "id": "预测试-14",
+      "chapter": "预测试",
+      "no": 14,
+      "type": "choice",
+      "question": "某系统的用例描述中包含以下事件流：“如果用户余额充足，系统扣款并发货；如果余额不足，系统提示用户充值。”在顺序图中表达这一逻辑，应该使用的组合片段是（ ），该逻辑在通信图中（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "alt；可以直接表示"
+        },
+        {
+          "key": "B",
+          "text": "opt；可以直接表示"
+        },
+        {
+          "key": "C",
+          "text": "alt；无法直接表示"
+        },
+        {
+          "key": "D",
+          "text": "loop；无法直接表示"
+        }
+      ],
+      "answer": "C",
+      "explanation": "alt；无法直接表示\n解析：余额充足/余额不足是 if...else 逻辑，顺序图用 alt；通信图不支持 alt、loop、opt 这类组合片段，无法直接表达复杂分支。\nA错误：通信图不能直接表示这种组合片段。\nB错误：opt 是单分支可选，不是 if...else。\nD错误：loop 是循环，不是条件分支。",
+      "sourceNo": 14,
+      "globalNo": 79
+    },
+    {
+      "id": "预测试-15",
+      "chapter": "预测试",
+      "no": 15,
+      "type": "choice",
+      "question": "某高校正在开发“智能选课系统”。在选课流程中，学生提交选课申请后，系统需要同时检查三个条件：课程容量是否已满、是否满足先修课要求、是否与已选课程时间冲突。三项检查全部通过后才能确认选课成功。在活动图中，应该使用的建模元素是（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "三个分支（菱形）+ 三个合并（菱形）"
+        },
+        {
+          "key": "B",
+          "text": "一个分叉（粗横线）+ 一个汇合（粗横线）"
+        },
+        {
+          "key": "C",
+          "text": "三个分支（菱形）+ 一个汇合（粗横线）"
+        },
+        {
+          "key": "D",
+          "text": "一个分叉（粗横线）+ 三个合并（菱形）"
+        }
+      ],
+      "answer": "B",
+      "explanation": "一个分叉（粗横线）+ 一个汇合（粗横线）\n解析：“同时检查”表示并发，用分叉；“全部通过后”表示并发路径全部完成后继续，用汇合。\nA错误：分支和合并表示条件选择，不表示同时执行。\nC错误：三个分支表示多选一，不符合同时检查。\nD错误：合并节点不等待所有路径。",
+      "sourceNo": 15,
+      "globalNo": 80
+    },
+    {
+      "id": "预测试-16",
+      "chapter": "预测试",
+      "no": 16,
+      "type": "choice",
+      "question": "某电商平台的“商品退货流程”涉及以下角色：顾客发起退货申请，客服审核申请，仓库接收退货商品并检验，财务完成退款。使用活动图建模时，最合理的做法是（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "不使用泳道，将所有活动顺序排列"
+        },
+        {
+          "key": "B",
+          "text": "使用4个泳道（顾客/客服/仓库/财务），每个活动放入对应泳道"
+        },
+        {
+          "key": "C",
+          "text": "使用2个泳道（平台/顾客），将客服、仓库、财务合并为“平台”"
+        },
+        {
+          "key": "D",
+          "text": "使用泳道，并将“审核申请”同时放入客服和仓库两个泳道"
+        }
+      ],
+      "answer": "B",
+      "explanation": "使用4个泳道（顾客/客服/仓库/财务），每个活动放入对应泳道\n解析：泳道表示职责归属。题目有4个明确角色，用4个泳道最清楚。\nA错误：不使用泳道会丢失职责信息。\nC错误：合并为平台会看不出客服、仓库、财务的分工。\nD错误：一个活动只能属于一个泳道。",
+      "sourceNo": 16,
+      "globalNo": 81
+    },
+    {
+      "id": "预测试-17",
+      "chapter": "预测试",
+      "no": 17,
+      "type": "choice",
+      "question": "某社交平台的“用户账号”对象有以下属性。从状态建模的适用性角度看，最适合用状态图建模的属性是（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "用户昵称（nickname）——任意字符串"
+        },
+        {
+          "key": "B",
+          "text": "账号余额（balance）——任意数值"
+        },
+        {
+          "key": "C",
+          "text": "账号状态（status）——正常/冻结/封禁/注销"
+        },
+        {
+          "key": "D",
+          "text": "注册日期（registerDate）——日期值"
+        }
+      ],
+      "answer": "C",
+      "explanation": "账号状态（status）——正常/冻结/封禁/注销\n解析：状态图适合有限状态及状态转换。账号状态取值有限，且转换规则明确。\nA错误：昵称是任意字符串。\nB错误：余额是任意数值。\nD错误：注册日期不是状态变化过程。",
+      "sourceNo": 17,
+      "globalNo": 82
+    },
+    {
+      "id": "预测试-18",
+      "chapter": "预测试",
+      "no": 18,
+      "type": "choice",
+      "question": "在UML中，构件图（Component Diagram）主要用于描述（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统的功能需求"
+        },
+        {
+          "key": "B",
+          "text": "对象之间的交互过程"
+        },
+        {
+          "key": "C",
+          "text": "软件模块的组织与依赖关系"
+        },
+        {
+          "key": "D",
+          "text": "系统的硬件拓扑结构"
+        }
+      ],
+      "answer": "C",
+      "explanation": "软件模块的组织与依赖关系\n解析：构件图描述软件构件、接口和模块依赖。\nA错误：功能需求看用例图。\nB错误：对象交互过程看顺序图或通信图。\nD错误：硬件拓扑结构看部署图。",
+      "sourceNo": 18,
+      "globalNo": 83
+    },
+    {
+      "id": "预测试-19",
+      "chapter": "预测试",
+      "no": 19,
+      "type": "choice",
+      "question": "在部署图中，两个节点之间的连线表示（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "继承关系"
+        },
+        {
+          "key": "B",
+          "text": "依赖关系"
+        },
+        {
+          "key": "C",
+          "text": "通信路径（物理连接）"
+        },
+        {
+          "key": "D",
+          "text": "关联关系"
+        }
+      ],
+      "answer": "C",
+      "explanation": "通信路径（物理连接）\n解析：部署图中节点之间的连线表示通信路径或物理连接。\nA错误：继承是泛化关系，不是部署图节点连线含义。\nB错误：依赖不是部署图节点连线的主要含义。\nD错误：关联关系主要用于类图等结构关系。",
+      "sourceNo": 19,
+      "globalNo": 84
+    },
+    {
+      "id": "预测试-20",
+      "chapter": "预测试",
+      "no": 20,
+      "type": "choice",
+      "question": "某自动售货机有“待机”“选择商品”“支付中”“出货”四个状态。用户投币后从“选择商品”变为“支付中”，但只有当投币金额不低于商品价格时才能转移。“投币金额≥商品价格”在状态转移中属于（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "触发事件"
+        },
+        {
+          "key": "B",
+          "text": "守卫条件"
+        },
+        {
+          "key": "C",
+          "text": "动作"
+        },
+        {
+          "key": "D",
+          "text": "入口动作"
+        }
+      ],
+      "answer": "B",
+      "explanation": "守卫条件\n解析：“投币金额≥商品价格”是转移发生的附加布尔条件，属于守卫条件。\nA错误：触发事件是“投币”等发生的事情。\nC错误：动作是转移时执行的操作。\nD错误：入口动作是进入某状态时自动执行的动作。",
+      "sourceNo": 20,
+      "globalNo": 85
+    },
+    {
+      "id": "预测试-21",
+      "chapter": "预测试",
+      "no": 21,
+      "type": "tf",
+      "question": "UML中，约束（Constraint）和标记值（Tagged Value）都使用大括号 { } 表示，两者的本质区别在于：约束是条件判断，标记值是信息描述。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "explanation": "解析：约束和标记值都可用大括号表示。约束限制模型元素必须满足的条件，标记值用于补充模型元素的信息。",
+      "sourceNo": 21,
+      "globalNo": 86
+    },
+    {
+      "id": "预测试-22",
+      "chapter": "预测试",
+      "no": 22,
+      "type": "tf",
+      "question": "状态图（State Diagram）既可以用于逻辑视图，也可以用于进程视图，是唯一归属两个视图的UML图。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "解析：状态图可以用于多个视图，但“唯一归属两个视图”说法过于绝对，顺序图等也可能出现在多个视图中。",
+      "sourceNo": 22,
+      "globalNo": 87
+    },
+    {
+      "id": "预测试-23",
+      "chapter": "预测试",
+      "no": 23,
+      "type": "tf",
+      "question": "顺序图（Sequence Diagram）的纵轴代表时间的流逝，从上到下表示消息发生的先后顺序。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "explanation": "解析：顺序图纵轴表示时间，从上到下表示消息发生的先后顺序。",
+      "sourceNo": 23,
+      "globalNo": 88
+    },
+    {
+      "id": "预测试-24",
+      "chapter": "预测试",
+      "no": 24,
+      "type": "tf",
+      "question": "接口（Interface）只定义方法的名称和参数，不提供具体实现。一个类可以实现多个接口。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "explanation": "解析：接口定义方法名称和参数等服务规范，不提供具体实现；一个类可以实现多个接口。",
+      "sourceNo": 24,
+      "globalNo": 89
+    },
+    {
+      "id": "预测试-25",
+      "chapter": "预测试",
+      "no": 25,
+      "type": "tf",
+      "question": "扩展关系中，基础用例知道扩展用例的存在。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "解析：扩展关系中，基础用例不知道扩展用例的存在。扩展用例是在特定条件下补充基础用例行为。",
+      "sourceNo": 25,
+      "globalNo": 90
+    },
+    {
+      "id": "预测试-26",
+      "chapter": "预测试",
+      "no": 26,
+      "type": "tf",
+      "question": "在顺序图中，如果某个对象是在交互过程中被创建的，该对象应该画在图的顶部，与其他预先存在的对象并排。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "解析：交互过程中被创建的对象不应画在顶部，而应画在创建消息出现的位置附近。",
+      "sourceNo": 26,
+      "globalNo": 91
+    },
+    {
+      "id": "预测试-27",
+      "chapter": "预测试",
+      "no": 27,
+      "type": "tf",
+      "question": "活动图中的分支（Decision）要求所有守卫条件必须互斥且完备。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "explanation": "解析：分支守卫条件必须互斥且完备。互斥表示不能同时满足，完备表示不能遗漏情况。",
+      "sourceNo": 27,
+      "globalNo": 92
+    },
+    {
+      "id": "预测试-28",
+      "chapter": "预测试",
+      "no": 28,
+      "type": "tf",
+      "question": "在活动图中，合并（Merge）节点处需要等待所有入边路径都到达后才能继续执行。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "解析：合并节点不等待所有入边，只要某条分支到达就继续。等待所有并发路径的是汇合节点。",
+      "sourceNo": 28,
+      "globalNo": 93
+    },
+    {
+      "id": "预测试-29",
+      "chapter": "预测试",
+      "no": 29,
+      "type": "tf",
+      "question": "在状态的内部结构中，entry/动作 和 do/活动 的区别在于：entry动作是进入状态时执行一次的瞬间操作，而do活动是在状态期间持续执行的、可被中断的操作。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "explanation": "解析：entry 动作是进入状态时执行一次；do 活动是在状态期间持续执行，可被中断。",
+      "sourceNo": 29,
+      "globalNo": 94
+    },
+    {
+      "id": "预测试-30",
+      "chapter": "预测试",
+      "no": 30,
+      "type": "tf",
+      "question": "活动图适合描述“用户下单到收货的完整流程”，状态图适合描述“一个订单从创建到完成的状态变化”。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "explanation": "解析：活动图描述业务流程；状态图描述一个对象生命周期中的状态变化。",
+      "sourceNo": 30,
+      "globalNo": 95
+    },
+    {
+      "id": "预测试-31",
+      "chapter": "预测试",
+      "no": 31,
+      "type": "tf",
+      "question": "更换一个构件时，只要保持接口不变，就不会影响依赖该接口的其他构件。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "A",
+      "explanation": "解析：构件通过接口协作。只要接口保持不变，更换构件内部实现通常不会影响依赖该接口的其他构件。",
+      "sourceNo": 31,
+      "globalNo": 96
+    },
+    {
+      "id": "预测试-32",
+      "chapter": "预测试",
+      "no": 32,
+      "type": "tf",
+      "question": "在软件开发流程中，构件图和部署图通常在需求分析阶段绘制。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "answer": "B",
+      "explanation": "解析：构件图偏实现视图，部署图偏部署视图，通常不是需求分析阶段的主要图。",
+      "sourceNo": 32,
+      "globalNo": 97
+    }
+  ],
+  "chapters": [
+    "用例图",
+    "类图",
+    "顺序图、通信图（都是交互图）",
+    "活动图、状态图",
+    "预测试"
+  ],
+  "choiceCount": 66,
+  "tfCount": 31
+};
+const QUESTIONS = QUIZ_DATA.questions;
+const STORAGE_KEY = 'uml-homework-quiz-progress-v2';
+const WRONG_BOOK_KEY = 'uml-homework-quiz-wrongbook-v1';
+const state = {
+  chapter: 'all',
+  type: 'all',
+  status: 'all',
+  search: '',
+  currentId: QUESTIONS[0]?.id || '',
+  progress: loadProgress(),
+  wrongBook: loadWrongBook(),
+};
+window.__QUIZ_STATS__ = {
+  total: QUESTIONS.length,
+  choice: QUIZ_DATA.choiceCount,
+  tf: QUIZ_DATA.tfCount,
+  chapters: QUIZ_DATA.chapters,
+};
+
+const els = {
+  chapterFilter: document.getElementById('chapterFilter'),
+  typeFilter: document.getElementById('typeFilter'),
+  statusFilter: document.getElementById('statusFilter'),
+  searchBox: document.getElementById('searchBox'),
+  questionCard: document.getElementById('questionCard'),
+  jumpGrid: document.getElementById('jumpGrid'),
+  listSummary: document.getElementById('listSummary'),
+  statDone: document.getElementById('statDone'),
+  statCorrect: document.getElementById('statCorrect'),
+  statWrong: document.getElementById('statWrong'),
+  wrongBookBtn: document.getElementById('wrongBookBtn'),
+  randomBtn: document.getElementById('randomBtn'),
+  clearBtn: document.getElementById('clearBtn'),
+};
+
+init();
+
+function init() {
+  seedWrongBookFromProgress();
+  renderChapterFilter();
+  bindControls();
+  render();
+}
+
+function loadProgress() {
+  return loadJson(STORAGE_KEY, {});
+}
+
+function loadWrongBook() {
+  return loadJson(WRONG_BOOK_KEY, {});
+}
+
+function loadJson(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback));
+  } catch {
+    return fallback;
+  }
+}
+
+function saveProgress() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+}
+
+function saveWrongBook() {
+  localStorage.setItem(WRONG_BOOK_KEY, JSON.stringify(state.wrongBook));
+}
+
+function seedWrongBookFromProgress() {
+  let changed = false;
+  for (const question of QUESTIONS) {
+    const record = state.progress[question.id];
+    if ((record?.revealed || (record?.correct === false && record.chosen)) && !state.wrongBook[question.id]) {
+      state.wrongBook[question.id] = {
+        count: 1,
+        lastChosen: record.chosen || '',
+        source: record.revealed ? 'reveal' : 'wrong',
+        updatedAt: record.updatedAt || Date.now(),
+      };
+      changed = true;
+    }
+  }
+  if (changed) saveWrongBook();
+}
+
+function renderChapterFilter() {
+  els.chapterFilter.innerHTML = '<option value="all">全部章节</option>' +
+    QUIZ_DATA.chapters.map((chapter) => '<option value="' + escapeAttr(chapter) + '">' + escapeHtml(chapter) + '</option>').join('');
+}
+
+function bindControls() {
+  els.chapterFilter.addEventListener('change', () => {
+    state.chapter = els.chapterFilter.value;
+    syncCurrent();
+    render();
+  });
+
+  els.searchBox.addEventListener('input', () => {
+    state.search = els.searchBox.value.trim();
+    syncCurrent();
+    render();
+  });
+
+  els.typeFilter.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-type]');
+    if (!button) return;
+    state.type = button.dataset.type;
+    activateButtonGroup(els.typeFilter, button);
+    syncCurrent();
+    render();
+  });
+
+  els.statusFilter.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-status]');
+    if (!button) return;
+    state.status = button.dataset.status;
+    activateButtonGroup(els.statusFilter, button);
+    syncCurrent();
+    render();
+  });
+
+  els.randomBtn.addEventListener('click', () => {
+    const list = filteredQuestions();
+    if (!list.length) return;
+    state.currentId = list[Math.floor(Math.random() * list.length)].id;
+    render();
+  });
+
+  els.clearBtn.addEventListener('click', () => {
+    if (!confirm('清空刷题进度？错题本会保留。')) return;
+    state.progress = {};
+    saveProgress();
+    render();
+  });
+
+  els.wrongBookBtn.addEventListener('click', () => {
+    enterWrongBook();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'SELECT' || event.metaKey || event.ctrlKey || event.altKey) return;
+
+    const question = QUESTIONS.find((item) => item.id === state.currentId);
+    if (!question) return;
+
+    const key = event.key.toLowerCase();
+    const answerKeys = ['a', 'b', 'c', 'd'];
+    if (answerKeys.includes(key)) {
+      const answer = key.toUpperCase();
+      if (question.options.some((option) => option.key === answer)) {
+        event.preventDefault();
+        choose(question, answer);
+      }
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      go(-1);
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      go(1);
+    }
+  });
+}
+
+function activateButtonGroup(group, activeButton) {
+  group.querySelectorAll('button').forEach((button) => button.classList.toggle('active', button === activeButton));
+}
+
+function enterWrongBook() {
+  state.chapter = 'all';
+  state.type = 'all';
+  state.status = 'wrong';
+  state.search = '';
+  els.chapterFilter.value = 'all';
+  els.searchBox.value = '';
+  activateButtonGroup(els.typeFilter, els.typeFilter.querySelector('[data-type="all"]'));
+  activateButtonGroup(els.statusFilter, els.statusFilter.querySelector('[data-status="wrong"]'));
+  syncCurrent();
+  render();
+}
+
+function filteredQuestions() {
+  const keyword = state.search.toLowerCase();
+  return QUESTIONS.filter((question) => {
+    const record = state.progress[question.id];
+    const inWrongBook = Boolean(state.wrongBook[question.id]);
+    if (state.chapter !== 'all' && question.chapter !== state.chapter) return false;
+    if (state.type !== 'all' && question.type !== state.type) return false;
+    if (state.status === 'unanswered' && record) return false;
+    if (state.status === 'wrong' && !inWrongBook) return false;
+    if (keyword) {
+      const haystack = [question.chapter, question.question, ...question.options.map((option) => option.text)].join(' ').toLowerCase();
+      if (!haystack.includes(keyword)) return false;
+    }
+    return true;
+  });
+}
+
+function syncCurrent() {
+  const list = filteredQuestions();
+  if (!list.some((question) => question.id === state.currentId)) {
+    state.currentId = list[0]?.id || '';
+  }
+}
+
+function render() {
+  syncCurrent();
+  renderStats();
+  renderQuestion();
+  renderJumpGrid();
+}
+
+function renderStats() {
+  const records = Object.values(state.progress);
+  const wrongBookCount = Object.keys(state.wrongBook).length;
+  els.statDone.textContent = records.length;
+  els.statCorrect.textContent = records.filter((record) => record.correct).length;
+  els.statWrong.textContent = wrongBookCount;
+  els.wrongBookBtn.textContent = '错题本 ' + wrongBookCount;
+}
+
+function renderQuestion() {
+  const list = filteredQuestions();
+  const question = QUESTIONS.find((item) => item.id === state.currentId);
+  if (!list.length || !question) {
+    els.questionCard.innerHTML = '<div class="empty">没有符合条件的题目</div>';
+    return;
+  }
+
+  const index = list.findIndex((item) => item.id === question.id);
+  const record = state.progress[question.id];
+  const mistake = state.wrongBook[question.id];
+  const answered = Boolean(record);
+  const answerOption = question.options.find((option) => option.key === question.answer);
+  const answerText = answerOption ? answerOption.key + '. ' + answerOption.text : question.answer;
+  const typeLabel = question.type === 'tf' ? '判断题' : '选择题';
+  const resultClass = record?.revealed ? 'seen' : (record?.correct ? 'ok' : 'bad');
+  const resultText = record?.revealed ? '已显示答案' : (record ? (record.correct ? '答对了' : '答错了') : '');
+
+  els.questionCard.innerHTML = `
+    <div class="q-head">
+      <div>
+        <span class="pill">${escapeHtml(question.chapter)}</span>
+        <span class="pill">${typeLabel}</span>
+        ${mistake ? '<span class="pill">错题本 ' + mistake.count + '次</span>' : ''}
+      </div>
+      <div class="q-count">${displayNo(question)} / ${QUESTIONS.length}</div>
+    </div>
+    <div class="question">第${displayNo(question)}题　${escapeHtml(question.question)}</div>
+    <div class="options">
+      ${question.options.map((option) => optionHtml(question, option, record)).join('')}
+    </div>
+    <div class="result ${answered ? 'show' : ''}">
+      <div class="result-title ${resultClass}">${resultText}</div>
+      <div class="answer-line">正确答案：<strong>${escapeHtml(answerText)}</strong></div>
+      ${question.explanation ? '<div class="explanation"><span class="explanation-label">解析</span>' + escapeHtml(question.explanation) + '</div>' : ''}
+    </div>
+    <div class="nav-actions">
+      <button type="button" data-action="prev">上一题</button>
+      <button type="button" data-action="next" class="primary">下一题</button>
+      <button type="button" data-action="show">显示答案</button>
+      <button type="button" data-action="retry">重做本题</button>
+      ${mistake ? '<button type="button" data-action="removeWrong">移出错题本</button>' : ''}
+    </div>
+  `;
+
+  els.questionCard.querySelector('.options').addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-answer]');
+    if (!button) return;
+    choose(question, button.dataset.answer);
+  });
+
+  els.questionCard.querySelector('.nav-actions').addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    const action = button.dataset.action;
+    if (action === 'prev') go(-1);
+    if (action === 'next') go(1);
+    if (action === 'show') reveal(question);
+    if (action === 'retry') retry(question);
+    if (action === 'removeWrong') removeMistake(question);
+  });
+}
+
+function optionHtml(question, option, record) {
+  const classes = ['option'];
+  if (record?.chosen === option.key) classes.push('selected');
+  if (record && option.key === question.answer) classes.push('correct');
+  if (record && record.chosen === option.key && option.key !== question.answer) classes.push('wrong');
+
+  return `
+    <button type="button" class="${classes.join(' ')}" data-answer="${escapeAttr(option.key)}">
+      <span class="key">${escapeHtml(option.key)}</span>
+      <span class="text">${escapeHtml(option.text)}</span>
+    </button>
+  `;
+}
+
+function choose(question, answer) {
+  const previous = state.progress[question.id];
+  const correct = answer === question.answer;
+  state.progress[question.id] = {
+    chosen: answer,
+    correct,
+    attempts: (previous?.attempts || 0) + 1,
+    updatedAt: Date.now(),
+  };
+  if (!correct) recordMistake(question, answer);
+  saveProgress();
+  render();
+}
+
+function recordMistake(question, answer) {
+  const previous = state.wrongBook[question.id];
+  state.wrongBook[question.id] = {
+    count: (previous?.count || 0) + 1,
+    lastChosen: answer,
+    source: 'wrong',
+    updatedAt: Date.now(),
+  };
+  saveWrongBook();
+}
+
+function reveal(question) {
+  recordRevealed(question);
+  state.progress[question.id] = {
+    chosen: '',
+    correct: null,
+    revealed: true,
+    updatedAt: Date.now(),
+  };
+  saveProgress();
+  render();
+}
+
+function recordRevealed(question) {
+  if (state.wrongBook[question.id]) return;
+  state.wrongBook[question.id] = {
+    count: 1,
+    lastChosen: '',
+    source: 'reveal',
+    updatedAt: Date.now(),
+  };
+  saveWrongBook();
+}
+
+function retry(question) {
+  delete state.progress[question.id];
+  saveProgress();
+  render();
+}
+
+function removeMistake(question) {
+  delete state.wrongBook[question.id];
+  saveWrongBook();
+  syncCurrent();
+  render();
+}
+
+function go(offset) {
+  const list = filteredQuestions();
+  if (!list.length) return;
+  const index = list.findIndex((question) => question.id === state.currentId);
+  const next = (index + offset + list.length) % list.length;
+  state.currentId = list[next].id;
+  render();
+}
+
+function renderJumpGrid() {
+  const list = filteredQuestions();
+  els.listSummary.textContent = list.length ? list.length + ' 题' : '';
+  els.jumpGrid.innerHTML = list.map((question, index) => {
+    const record = state.progress[question.id];
+    const classes = ['jump'];
+    if (question.id === state.currentId) classes.push('current');
+    if (state.wrongBook[question.id]) classes.push('mistake');
+    if (record?.correct) classes.push('done-ok');
+    if (record?.revealed) classes.push('revealed');
+    if (record && record.correct === false && record.chosen) classes.push('done-bad');
+    return '<button type="button" class="' + classes.join(' ') + '" data-id="' + escapeAttr(question.id) + '">' + displayNo(question) + '</button>';
+  }).join('');
+
+  els.jumpGrid.querySelectorAll('button[data-id]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.currentId = button.dataset.id;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeAttr(value) {
+  return escapeHtml(value).replace(new RegExp(String.fromCharCode(96), 'g'), '&#96;');
+}
+
+function displayNo(question) {
+  return question.globalNo || QUESTIONS.findIndex((item) => item.id === question.id) + 1;
+}
+</script>
+</body>
+</html>

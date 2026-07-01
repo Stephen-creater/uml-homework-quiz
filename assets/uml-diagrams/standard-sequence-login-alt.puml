@@ -1,0 +1,27 @@
+@startuml
+title 用户登录顺序图（标准校验版）
+skinparam defaultFontName "PingFang SC"
+
+actor "用户" as User
+participant "登录页面" as Page
+participant "认证服务" as Auth
+database "用户数据库" as DB
+
+User -> Page : 输入账号密码
+User -> Page : 点击登录
+Page -> Auth : 提交登录请求(account,password)
+activate Auth
+Auth -> DB : 查询用户(account)
+DB --> Auth : 返回用户信息/不存在
+
+alt 账号密码正确
+  Auth -> Auth : 创建会话
+  Auth --> Page : 返回登录成功
+  Page --> User : 进入首页
+else 账号或密码错误
+  Auth --> Page : 返回错误原因
+  Page --> User : 显示登录失败提示
+end
+
+deactivate Auth
+@enduml

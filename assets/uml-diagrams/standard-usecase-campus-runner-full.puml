@@ -1,0 +1,38 @@
+@startuml
+title 校园跑腿APP用例图（标准校验版）
+skinparam defaultFontName "PingFang SC"
+left to right direction
+
+actor 用户
+actor 跑腿员
+actor 管理员
+
+rectangle "校园跑腿APP系统" {
+  usecase "注册登录" as UCLogin
+  usecase "发布跑腿需求" as UCPublish
+  usecase "验证身份" as UCVerify
+  usecase "支付订单" as UCPay
+  usecase "使用优惠券" as UCCoupon
+  usecase "查看订单状态" as UCView
+  usecase "接单" as UCAccept
+  usecase "更新任务状态" as UCUpdate
+  usecase "管理用户" as UCManageUser
+  usecase "管理订单" as UCManageOrder
+}
+
+用户 -- UCLogin
+用户 -- UCPublish
+用户 -- UCPay
+用户 -- UCView
+
+跑腿员 -- UCLogin
+跑腿员 -- UCAccept
+跑腿员 -- UCUpdate
+
+管理员 -- UCManageUser
+管理员 -- UCManageOrder
+
+UCPublish ..> UCVerify : <<include>>
+UCPay ..> UCVerify : <<include>>
+UCCoupon ..> UCPay : <<extend>>
+@enduml

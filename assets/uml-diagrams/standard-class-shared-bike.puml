@@ -1,0 +1,62 @@
+@startuml
+title 共享单车系统类图（标准校验版）
+skinparam defaultFontName "PingFang SC"
+skinparam classAttributeIconSize 0
+
+class User {
+  - userId: String
+  - name: String
+  + createRideOrder()
+}
+
+class VIPUser {
+  - level: int
+  + getDiscount()
+}
+
+class RideOrder {
+  - orderId: String
+  - status: String
+  - startTime: DateTime
+  + start()
+  + finish()
+}
+
+class Bike {
+  - bikeId: String
+  - status: String
+  + unlock()
+  + lock()
+}
+
+class GPS {
+  - location: String
+  + reportLocation()
+}
+
+class Lock {
+  - lockId: String
+  + open()
+  + close()
+}
+
+interface Payment {
+  + pay(amount: double): boolean
+}
+
+class WeChatPay {
+  + pay(amount: double): boolean
+}
+
+class BalancePay {
+  + pay(amount: double): boolean
+}
+
+VIPUser --|> User
+User "1" -- "0..*" RideOrder
+RideOrder "*" -- "1" Bike
+Bike *-- "1" GPS
+Bike *-- "1" Lock
+WeChatPay ..|> Payment
+BalancePay ..|> Payment
+@enduml

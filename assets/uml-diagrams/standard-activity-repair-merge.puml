@@ -1,0 +1,28 @@
+@startuml
+title 宿舍报修工单活动图（标准校验版）
+skinparam defaultFontName "PingFang SC"
+
+|学生|
+start
+:提交报修工单;
+
+|系统|
+:记录工单;
+if (故障类别?) then ([网络故障])
+  :派网络维修员;
+elseif ([硬件故障])
+  :派硬件维修员;
+else ([其他故障])
+  :派综合维修员;
+endif
+
+|维修人员|
+:维修处理;
+
+|学生|
+:确认维修结果;
+
+|系统|
+:关闭工单;
+stop
+@enduml
